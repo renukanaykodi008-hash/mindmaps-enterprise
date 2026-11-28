@@ -485,6 +485,8 @@
           <a href="about.html" class="hover:text-white">Privacy Notice</a>
           <span>•</span>
           <a href="about.html" class="hover:text-white">Terms of Service</a>
+          <span>•</span>
+          <a href="admin.html" class="text-mmBlue hover:underline flex items-center gap-1 font-semibold"><i class="fa-solid fa-lock text-[10px]"></i> Admin Portal</a>
         </div>
       </div>
     </div>
@@ -511,6 +513,28 @@
     }
     function handleApplySubmit(e) {
       e.preventDefault();
+      try {
+        const inputs = e.target.elements;
+        const nameVal = inputs[0]?.value || 'Applicant';
+        const emailVal = inputs[1]?.value || 'applicant@email.com';
+        const phoneVal = inputs[2]?.value || '+91 99000 11223';
+        const roleVal = inputs[3]?.value || 'Front-End Product Engineer';
+
+        const apps = JSON.parse(localStorage.getItem('mm_candidates') || '[]');
+        apps.unshift({
+          id: Date.now(),
+          name: nameVal,
+          email: emailVal,
+          phone: phoneVal,
+          role: roleVal,
+          exp: 'Immediate Applicant',
+          date: new Date().toISOString().split('T')[0],
+          status: 'NEW',
+          skills: 'Verified Careers Portal Application'
+        });
+        localStorage.setItem('mm_candidates', JSON.stringify(apps));
+      } catch(err) {}
+
       document.getElementById('applySuccessAlert').classList.remove('hidden');
       e.target.reset();
     }

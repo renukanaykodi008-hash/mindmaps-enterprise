@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin & Careers Portal | Mindmaps Technologies Bengaluru</title>
+  <meta name="description" content="Mindmaps Technologies Internal Enterprise Portal - Manage career applications, open job pods, and client proposals.">
+  <link rel="icon" href="https://mindmapstechnologies.com/images/favicon.ico">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mmYellow: '#F8B604',
+            mmOrange: '#EF7F1A',
+            mmBlue: '#00A0F3',
+            mmNavy: '#000D33',
+            mmDark: '#0A1128',
+            mmSlate: '#1E293B',
+            cogBlue: '#000D48',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Font Awesome 6 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #050B1E; color: #E2E8F0; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-card {
+      background: rgba(10, 17, 40, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #0A1128; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #00A0F3; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-mmBlue selection:text-white">
+
+  <!-- TOP ENTERPRISE APP HEADER -->
+  <header class="glass-card sticky top-0 z-50 border-b border-white/10 px-4 lg:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- Left: Logo & Portal Badge -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-mmOrange to-mmYellow flex items-center justify-center shadow-lg shadow-mmOrange/20 font-display font-black text-mmDark text-lg">
+            MM
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-white text-base tracking-tight">Mindmaps</span>
+              <span class="text-xs bg-mmBlue/20 text-mmBlue font-mono font-semibold px-2 py-0.5 rounded-full border border-mmBlue/30">Admin v2.0</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-mono">Bengaluru Delivery Center • Live</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center: Portal Navigation Tabs -->
+      <div class="hidden md:flex items-center gap-1 bg-mmDark/90 p-1.5 rounded-xl border border-white/10 text-xs font-semibold">
+        <button onclick="switchTab('candidates')" id="nav-candidates" class="tab-btn px-4 py-2 rounded-lg text-white bg-gradient-to-r from-mmBlue to-blue-600 shadow-md flex items-center gap-2">
+          <i class="fa-solid fa-users-viewfinder text-xs"></i>
+          <span>Candidate Applications</span>
+          <span id="badge-applications-count" class="bg-white/20 text-[10px] px-1.5 py-0.5 rounded-full font-mono">14</span>
+        </button>
+        <button onclick="switchTab('jobs')" id="nav-jobs" class="tab-btn px-4 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center gap-2 transition">
+          <i class="fa-solid fa-briefcase text-xs"></i>
+          <span>Job Openings Pod</span>
+          <span class="bg-emerald-500/20 text-emerald-400 text-[10px] px-1.5 py-0.5 rounded-full font-mono">5 Active</span>
+        </button>
+        <button onclick="switchTab('inquiries')" id="nav-inquiries" class="tab-btn px-4 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center gap-2 transition">
+          <i class="fa-solid fa-envelope-open-text text-xs"></i>
+          <span>Client Proposals</span>
+          <span class="bg-amber-500/20 text-amber-400 text-[10px] px-1.5 py-0.5 rounded-full font-mono">8 New</span>
+        </button>
+      </div>
+
+      <!-- Right: User Profile & Quick Site Link -->
+      <div class="flex items-center gap-3">
+        <a href="index.html" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-mmBlue bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg border border-white/10 transition">
+          <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+          <span>Live Site</span>
+        </a>
+        <a href="careers.html" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-mmYellow bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg border border-white/10 transition">
+          <i class="fa-solid fa-user-tie text-[11px]"></i>
+          <span>Careers Page</span>
+        </a>
+        
+        <!-- Profile Chip -->
+        <div class="flex items-center gap-2.5 pl-2 border-l border-white/10">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-mmBlue flex items-center justify-center font-bold text-white text-xs ring-2 ring-white/20">
+            RN
+          </div>
+          <div class="hidden lg:block text-left text-xs">
+            <div class="font-semibold text-white leading-tight">Renuka Naykodi</div>
+            <div class="text-[10px] text-emerald-400 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Lead Front-End Dev
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Subnav Bar -->
+    <div class="flex md:hidden items-center justify-around gap-1 mt-3 pt-2 border-t border-white/10 text-xs font-semibold">
+      <button onclick="switchTab('candidates')" class="tab-btn px-2 py-1.5 rounded-lg text-mmBlue flex items-center gap-1">
+        <i class="fa-solid fa-users"></i> Apps
+      </button>
+      <button onclick="switchTab('jobs')" class="tab-btn px-2 py-1.5 rounded-lg text-slate-300 flex items-center gap-1">
+        <i class="fa-solid fa-briefcase"></i> Jobs
+      </button>
+      <button onclick="switchTab('inquiries')" class="tab-btn px-2 py-1.5 rounded-lg text-slate-300 flex items-center gap-1">
+        <i class="fa-solid fa-envelope"></i> Inquiries
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN DASHBOARD CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6">
+
+    <!-- KPI STATS CARDS -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      
+      <!-- Card 1 -->
+      <div class="glass-card rounded-2xl p-4 lg:p-5 border-l-4 border-l-mmBlue">
+        <div class="flex items-center justify-between text-slate-400 mb-2">
+          <span class="text-xs font-medium uppercase tracking-wider">Candidate Apps</span>
+          <div class="w-8 h-8 rounded-lg bg-mmBlue/10 text-mmBlue flex items-center justify-center text-sm">
+            <i class="fa-solid fa-file-invoice"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-candidates" class="text-2xl lg:text-3xl font-extrabold text-white font-display">14</span>
+          <span class="text-xs text-emerald-400 font-semibold flex items-center gap-0.5">
+            <i class="fa-solid fa-arrow-trend-up"></i> +4 today
+          </span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">Bangalore Engineering Pod</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="glass-card rounded-2xl p-4 lg:p-5 border-l-4 border-l-emerald-500">
+        <div class="flex items-center justify-between text-slate-400 mb-2">
+          <span class="text-xs font-medium uppercase tracking-wider">Active Openings</span>
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-jobs" class="text-2xl lg:text-3xl font-extrabold text-white font-display">5</span>
+          <span class="text-xs text-slate-400">Open Roles</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">AI, Cloud, Frontend, IoT</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="glass-card rounded-2xl p-4 lg:p-5 border-l-4 border-l-mmOrange">
+        <div class="flex items-center justify-between text-slate-400 mb-2">
+          <span class="text-xs font-medium uppercase tracking-wider">B2B Proposals</span>
+          <div class="w-8 h-8 rounded-lg bg-mmOrange/10 text-mmOrange flex items-center justify-center text-sm">
+            <i class="fa-solid fa-handshake"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-inquiries" class="text-2xl lg:text-3xl font-extrabold text-white font-display">8</span>
+          <span class="text-xs text-emerald-400 font-semibold flex items-center gap-0.5">
+            <i class="fa-solid fa-arrow-trend-up"></i> 100% SLA
+          </span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">From "Let's Build Together"</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="glass-card rounded-2xl p-4 lg:p-5 border-l-4 border-l-purple-500">
+        <div class="flex items-center justify-between text-slate-400 mb-2">
+          <span class="text-xs font-medium uppercase tracking-wider">Deployment & Git</span>
+          <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center text-sm">
+            <i class="fa-brands fa-github"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-2xl lg:text-3xl font-extrabold text-white font-display">v2.0</span>
+          <span class="text-xs text-emerald-400 font-semibold">Live</span>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1">renukanaykodi008-hash</p>
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: CANDIDATE APPLICATIONS REVIEWER -->
+    <!-- ========================================== -->
+    <section id="section-candidates" class="space-y-4">
+      
+      <!-- Top Filter Bar -->
+      <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3 w-full md:w-auto">
+          <div class="relative w-full md:w-72">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="candidateSearch" oninput="filterCandidates()" placeholder="Search candidate by name, role..." class="w-full bg-mmDark/80 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-mmBlue">
+          </div>
+          <select id="roleFilter" onchange="filterCandidates()" class="bg-mmDark/80 border border-white/10 rounded-xl px-3 py-2 text-xs text-slate-300 focus:outline-none focus:border-mmBlue">
+            <option value="ALL">All Roles</option>
+            <option value="Front-End Developer">Front-End Developer</option>
+            <option value="Senior AI/ML Pod Lead">Senior AI Pod Lead</option>
+            <option value="Sovereign Cloud Architect">Cloud Architect</option>
+            <option value="IoT Firmware Engineer">IoT Engineer</option>
+            <option value="DevSecOps Lead">DevSecOps</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2 w-full md:w-auto justify-end">
+          <span class="text-xs text-slate-400">Filter Status:</span>
+          <button onclick="filterStatus('ALL')" class="status-btn px-2.5 py-1 text-xs rounded-lg bg-white/10 text-white font-medium">All</button>
+          <button onclick="filterStatus('NEW')" class="status-btn px-2.5 py-1 text-xs rounded-lg text-slate-400 hover:text-white hover:bg-white/5">New</button>
+          <button onclick="filterStatus('SHORTLISTED')" class="status-btn px-2.5 py-1 text-xs rounded-lg text-slate-400 hover:text-white hover:bg-white/5">Shortlisted</button>
+          <button onclick="filterStatus('INTERVIEW')" class="status-btn px-2.5 py-1 text-xs rounded-lg text-slate-400 hover:text-white hover:bg-white/5">Interview</button>
+        </div>
+      </div>
+
+      <!-- Candidate Applications Table -->
+      <div class="glass-card rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+        <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+          <h2 class="font-display font-bold text-sm text-white flex items-center gap-2">
+            <i class="fa-solid fa-users-viewfinder text-mmBlue"></i>
+            Applications Received via Careers Page
+          </h2>
+          <span class="text-xs font-mono text-slate-400">Total: <span id="candidate-count-display">14</span> Candidates</span>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-mmDark/90 text-slate-400 uppercase text-[10px] tracking-wider border-b border-white/10 font-mono">
+              <tr>
+                <th class="py-3 px-4">Candidate Details</th>
+                <th class="py-3 px-4">Applied Role</th>
+                <th class="py-3 px-4">Experience</th>
+                <th class="py-3 px-4">Applied Date</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="candidates-table-body" class="divide-y divide-white/5">
+              <!-- Dynamically populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: JOB OPENINGS POD MANAGER -->
+    <!-- ========================================== -->
+    <section id="section-jobs" class="hidden space-y-4">
+      
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-extrabold text-base text-white">Mindmaps Active Engineering Openings</h2>
+          <p class="text-xs text-slate-400">Manage open job pods shown on careers.html</p>
+        </div>
+        <button onclick="openJobModal()" class="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-500/20 flex items-center gap-2 transition">
+          <i class="fa-solid fa-plus"></i> Post New Pod Role
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="jobs-container">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: CLIENT PROPOSALS (INQUIRIES) -->
+    <!-- ========================================== -->
+    <section id="section-inquiries" class="hidden space-y-4">
+      
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-extrabold text-base text-white">Client Project Proposals</h2>
+          <p class="text-xs text-slate-400">Incoming inquiries from "Let's Build Together" proposal form</p>
+        </div>
+        <button onclick="exportInquiriesCSV()" class="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs rounded-xl flex items-center gap-2 transition">
+          <i class="fa-solid fa-download"></i> Export to CSV
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="inquiries-container">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: ADD NEW JOB OPENING -->
+  <div id="jobModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card max-w-lg w-full rounded-2xl p-6 border border-white/20 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+        <h3 class="font-display font-bold text-white text-base flex items-center gap-2">
+          <i class="fa-solid fa-briefcase text-emerald-400"></i>
+          Post New Engineering Pod Role
+        </h3>
+        <button onclick="closeJobModal()" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="newJobForm" onsubmit="handleNewJobSubmit(event)" class="space-y-3.5 text-xs">
+        <div>
+          <label class="block text-slate-300 font-medium mb-1">Job Title *</label>
+          <input type="text" id="jobTitle" required placeholder="e.g. Senior AI Solution Pod Lead" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Department / Pod *</label>
+            <select id="jobDept" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-emerald-400">
+              <option value="AI & Cognitive Engineering">AI & Cognitive</option>
+              <option value="Sovereign Cloud & Infra">Sovereign Cloud</option>
+              <option value="Frontend & Digital Products">Frontend & Digital</option>
+              <option value="IoT & Edge Computing">IoT & Edge</option>
+              <option value="DevSecOps & Platform">DevSecOps</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Experience *</label>
+            <input type="text" id="jobExp" required placeholder="e.g. 2-5 Years" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-300 font-medium mb-1">Location *</label>
+          <input type="text" id="jobLoc" required value="Bengaluru, India (Hybrid)" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-emerald-400">
+        </div>
+        <div>
+          <label class="block text-slate-300 font-medium mb-1">Key Tech Skills (comma separated) *</label>
+          <input type="text" id="jobSkills" required placeholder="e.g. Python, PyTorch, LangChain, FastEmbed" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-white/10">
+          <button type="button" onclick="closeJobModal()" class="px-4 py-2 rounded-xl text-slate-400 hover:bg-white/5 font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold shadow-lg shadow-emerald-500/20 hover:brightness-110">Publish Job</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-mmDark/95 border border-mmBlue/40 text-white text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 translate-y-20 opacity-0 transition duration-300">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+    <span id="toast-msg">Action performed successfully!</span>
+  </div>
+
+  <!-- PORTAL FOOTER -->
+  <footer class="glass-card mt-auto border-t border-white/10 py-4 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>Mindmaps Technologies Pvt Ltd • Enterprise Delivery Hub, Bengaluru, India</div>
+      <div class="flex items-center gap-3 text-slate-400">
+        <span>GitHub: <a href="https://github.com/renukanaykodi008-hash/mindmaps-enterprise" target="_blank" class="text-mmBlue hover:underline">mindmaps-enterprise</a></span>
+        <span>•</span>
+        <span class="text-emerald-400">Git Commit: Version 2.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC (DYNAMIC STATE IN LOCALSTORAGE) -->
+  <script>
+    // Initial sample data if not in localStorage
+    const initialCandidates = [
+      { id: 1, name: "Arun Kumar", email: "arun.k@gmail.com", phone: "+91 98450 12345", role: "Front-End Developer", exp: "2.5 Years", date: "2026-11-28", status: "NEW", skills: "React, Tailwind, HTML5, JavaScript" },
+      { id: 2, name: "Pooja Hegde", email: "pooja.h@yahoo.com", phone: "+91 97401 56789", role: "Senior AI/ML Pod Lead", exp: "6 Years", date: "2026-11-28", status: "SHORTLISTED", skills: "PyTorch, Agentic AI, LLMs, Python" },
+      { id: 3, name: "Vikramaditya Rao", email: "vikram.rao@outlook.com", phone: "+91 94480 33221", role: "Sovereign Cloud Architect", exp: "8 Years", date: "2026-11-27", status: "INTERVIEW", skills: "AWS, Kubernetes, Terraform, DevSecOps" },
+      { id: 4, name: "Deepa Narayan", email: "deepa.n@gmail.com", phone: "+91 96112 44556", role: "Front-End Developer", exp: "1.5 Years", date: "2026-11-27", status: "NEW", skills: "JavaScript, CSS3, Vue, Git" },
+      { id: 5, name: "Suresh Gowda", email: "suresh.g@rediffmail.com", phone: "+91 99001 88990", role: "IoT Firmware Engineer", exp: "4 Years", date: "2026-11-26", status: "SHORTLISTED", skills: "C++, FreeRTOS, Telematics, CAN Bus" },
+      { id: 6, name: "Ananya Sharma", email: "ananya.s@gmail.com", phone: "+91 98860 11223", role: "DevSecOps Lead", exp: "5 Years", date: "2026-11-25", status: "REVIEW", skills: "CI/CD, Vault, Docker, SonarQube" },
+      { id: 7, name: "Kiran Deshmukh", email: "kiran.d@gmail.com", phone: "+91 97312 77889", role: "Front-End Developer", exp: "3 Years", date: "2026-11-25", status: "NEW", skills: "Next.js, TypeScript, Tailwind" },
+      { id: 8, name: "Meghana Bhat", email: "meghana.bhat@gmail.com", phone: "+91 94800 66554", role: "Senior AI/ML Pod Lead", exp: "4.5 Years", date: "2026-11-24", status: "INTERVIEW", skills: "LangChain, RAG Pipelines, Vector DB" }
+    ];
+
+    const initialJobs = [
+      { id: 1, title: "Senior AI / Cognitive Engineering Pod Lead", dept: "AI & Cognitive Engineering", exp: "4-7 Yrs", loc: "Bengaluru (Hybrid)", skills: ["PyTorch", "LLM Fine-tuning", "Agentic Systems"], active: true },
+      { id: 2, title: "Sovereign Cloud & Platform Architect", dept: "Sovereign Cloud", exp: "6-10 Yrs", loc: "Bengaluru", skills: ["Kubernetes", "Multi-Cloud", "Zero-Trust"], active: true },
+      { id: 3, title: "Front-End Product Engineer (UI/UX Systems)", dept: "Frontend & Digital Products", exp: "2-5 Yrs", loc: "Bengaluru (Hybrid)", skills: ["TailwindCSS", "Modern JS", "Performance"], active: true },
+      { id: 4, title: "IoT Telematics & Edge Computing Specialist", dept: "IoT & Edge Computing", exp: "3-6 Yrs", loc: "Bengaluru", skills: ["Embedded C", "MQTT", "Telematics"], active: true },
+      { id: 5, title: "DevSecOps & Platform Automation Lead", dept: "DevSecOps & Platform", exp: "4-8 Yrs", loc: "Bengaluru", skills: ["GitHub Actions", "Docker", "Security Hardening"], active: true }
+    ];
+
+    const initialInquiries = [
+      { id: 1, name: "Ramesh Chandran", company: "Apex Logistics India", email: "ramesh@apexlogistics.in", service: "IoT Telematics & Fleet Monitoring", budget: "₹25L - ₹50L", date: "2026-11-28", msg: "Need automated fleet IoT sensor telemetry across 450 freight vehicles in South India." },
+      { id: 2, name: "Dr. Sunita Kulkarni", company: "MedPulse Healthcare Systems", email: "sunita@medpulse.org", service: "HIPAA-grade Sovereign Cloud", budget: "₹50L+", date: "2026-11-27", msg: "Migrating on-prem patient EHR workloads to ISO/IEC 27001 sovereign private cloud with 24/7 SLA." },
+      { id: 3, name: "Nitin Bhasin", company: "FinSmart Technologies", email: "nitin@finsmart.io", service: "Agentic AI Automated KYC Pod", budget: "₹15L - ₹30L", date: "2026-11-26", msg: "Require OCR + agentic computer vision workflow for instant document fraud detection." }
+    ];
+
+    // Load or initialize LocalStorage
+    let candidates = JSON.parse(localStorage.getItem('mm_candidates')) || initialCandidates;
+    let jobs = JSON.parse(localStorage.getItem('mm_jobs')) || initialJobs;
+    let inquiries = JSON.parse(localStorage.getItem('mm_inquiries')) || initialInquiries;
+
+    let currentStatusFilter = 'ALL';
+
+    function saveState() {
+      localStorage.setItem('mm_candidates', JSON.stringify(candidates));
+      localStorage.setItem('mm_jobs', JSON.stringify(jobs));
+      localStorage.setItem('mm_inquiries', JSON.stringify(inquiries));
+      updateKpis();
+    }
+
+    function showToast(msg, icon = 'fa-circle-check') {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      const toastIcon = document.getElementById('toast-icon');
+      toastMsg.innerText = msg;
+      toastIcon.className = `fa-solid ${icon} text-emerald-400 text-base`;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    function updateKpis() {
+      document.getElementById('kpi-candidates').innerText = candidates.length;
+      document.getElementById('candidate-count-display').innerText = candidates.length;
+      document.getElementById('badge-applications-count').innerText = candidates.length;
+      document.getElementById('kpi-jobs').innerText = jobs.filter(j => j.active).length;
+      document.getElementById('kpi-inquiries').innerText = inquiries.length;
+    }
+
+    function renderCandidates(list) {
+      const tbody = document.getElementById('candidates-table-body');
+      tbody.innerHTML = '';
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-500">No candidate applications found matching criteria.</td></tr>`;
+        return;
+      }
+
+      list.forEach(c => {
+        let badgeColor = 'bg-blue-500/20 text-blue-400 border-blue-500/30';
+        if (c.status === 'SHORTLISTED') badgeColor = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+        if (c.status === 'INTERVIEW') badgeColor = 'bg-purple-500/20 text-purple-400 border-purple-500/30';
+        if (c.status === 'REJECTED') badgeColor = 'bg-rose-500/20 text-rose-400 border-rose-500/30';
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/[0.03] transition duration-150';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4">
+            <div class="font-bold text-white text-xs">${c.name}</div>
+            <div class="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
+              <span><i class="fa-solid fa-envelope text-[10px] text-slate-500"></i> ${c.email}</span>
+              <span>•</span>
+              <span><i class="fa-solid fa-phone text-[10px] text-slate-500"></i> ${c.phone}</span>
+            </div>
+          </td>
+          <td class="py-3.5 px-4 font-medium text-slate-200">
+            <div>${c.role}</div>
+            <div class="text-[10px] text-slate-500 font-mono mt-0.5">${c.skills}</div>
+          </td>
+          <td class="py-3.5 px-4 text-slate-300 font-mono">${c.exp}</td>
+          <td class="py-3.5 px-4 text-slate-400 font-mono">${c.date}</td>
+          <td class="py-3.5 px-4">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badgeColor}">
+              ${c.status}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 text-right">
+            <div class="flex items-center justify-end gap-1.5">
+              <button onclick="updateCandidateStatus(${c.id}, 'SHORTLISTED')" title="Shortlist Candidate" class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition">
+                <i class="fa-solid fa-user-check"></i>
+              </button>
+              <button onclick="updateCandidateStatus(${c.id}, 'INTERVIEW')" title="Schedule Interview" class="p-1.5 rounded-lg bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 transition">
+                <i class="fa-solid fa-calendar-check"></i>
+              </button>
+              <button onclick="updateCandidateStatus(${c.id}, 'REJECTED')" title="Reject Application" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">
+                <i class="fa-solid fa-user-xmark"></i>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateCandidateStatus(id, newStatus) {
+      const candidate = candidates.find(c => c.id === id);
+      if (candidate) {
+        candidate.status = newStatus;
+        saveState();
+        filterCandidates();
+        showToast(`${candidate.name} marked as ${newStatus}!`);
+      }
+    }
+
+    function filterCandidates() {
+      const query = document.getElementById('candidateSearch').value.toLowerCase();
+      const role = document.getElementById('roleFilter').value;
+
+      let filtered = candidates.filter(c => {
+        const matchesQuery = c.name.toLowerCase().includes(query) || c.role.toLowerCase().includes(query) || c.skills.toLowerCase().includes(query);
+        const matchesRole = (role === 'ALL') || (c.role === role);
+        const matchesStatus = (currentStatusFilter === 'ALL') || (c.status === currentStatusFilter);
+        return matchesQuery && matchesRole && matchesStatus;
+      });
+
+      renderCandidates(filtered);
+    }
+
+    function filterStatus(status) {
+      currentStatusFilter = status;
+      document.querySelectorAll('.status-btn').forEach(btn => {
+        if (btn.innerText.toUpperCase() === status) {
+          btn.className = "status-btn px-2.5 py-1 text-xs rounded-lg bg-white/10 text-white font-medium";
+        } else {
+          btn.className = "status-btn px-2.5 py-1 text-xs rounded-lg text-slate-400 hover:text-white hover:bg-white/5";
+        }
+      });
+      filterCandidates();
+    }
+
+    function renderJobs() {
+      const container = document.getElementById('jobs-container');
+      container.innerHTML = '';
+
+      jobs.forEach(j => {
+        const div = document.createElement('div');
+        div.className = `glass-card rounded-2xl p-5 border ${j.active ? 'border-white/10' : 'border-rose-500/20 opacity-70'} flex flex-col justify-between`;
+        div.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full ${j.active ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-500/20 text-slate-400'} font-semibold">
+                ${j.active ? 'ACTIVE POD' : 'PAUSED'}
+              </span>
+              <button onclick="toggleJobActive(${j.id})" class="text-xs text-slate-400 hover:text-white underline">
+                ${j.active ? 'Pause Role' : 'Activate'}
+              </button>
+            </div>
+            <h3 class="font-display font-bold text-white text-sm leading-snug">${j.title}</h3>
+            <p class="text-xs text-slate-400 mt-1 font-mono">${j.dept} • ${j.exp}</p>
+            <div class="flex flex-wrap gap-1 mt-3">
+              ${j.skills.map(s => `<span class="bg-white/5 border border-white/10 text-slate-300 text-[10px] px-2 py-0.5 rounded-md font-mono">${s}</span>`).join('')}
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+            <span><i class="fa-solid fa-location-dot"></i> ${j.loc}</span>
+            <span class="text-emerald-400 font-sans font-semibold">Immediate Pod</span>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function toggleJobActive(id) {
+      const job = jobs.find(j => j.id === id);
+      if (job) {
+        job.active = !job.active;
+        saveState();
+        renderJobs();
+        showToast(`Job role "${job.title.substring(0, 20)}..." updated!`);
+      }
+    }
+
+    function openJobModal() {
+      document.getElementById('jobModal').classList.remove('hidden');
+      document.getElementById('jobModal').classList.add('flex');
+    }
+
+    function closeJobModal() {
+      document.getElementById('jobModal').classList.add('hidden');
+      document.getElementById('jobModal').classList.remove('flex');
+    }
+
+    function handleNewJobSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('jobTitle').value;
+      const dept = document.getElementById('jobDept').value;
+      const exp = document.getElementById('jobExp').value;
+      const loc = document.getElementById('jobLoc').value;
+      const skills = document.getElementById('jobSkills').value.split(',').map(s => s.trim());
+
+      const newJob = {
+        id: Date.now(),
+        title,
+        dept,
+        exp,
+        loc,
+        skills,
+        active: true
+      };
+
+      jobs.unshift(newJob);
+      saveState();
+      renderJobs();
+      closeJobModal();
+      document.getElementById('newJobForm').reset();
+      showToast('New pod job published successfully!');
+    }
+
+    function renderInquiries() {
+      const container = document.getElementById('inquiries-container');
+      container.innerHTML = '';
+
+      inquiries.forEach(inq => {
+        const div = document.createElement('div');
+        div.className = 'glass-card rounded-2xl p-5 border border-white/10 flex flex-col justify-between';
+        div.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span class="font-bold text-white text-sm">${inq.name}</span>
+              <span class="font-mono text-[10px]">${inq.date}</span>
+            </div>
+            <div class="text-xs text-mmBlue font-medium">${inq.company} • <span class="text-slate-400">${inq.email}</span></div>
+            <div class="mt-2 text-xs bg-white/5 p-2.5 rounded-xl border border-white/5 text-slate-300">
+              <div class="font-semibold text-mmYellow text-[11px] mb-1">Requirement: ${inq.service}</div>
+              <p class="text-slate-400 leading-relaxed text-[11px]">${inq.msg}</p>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="font-mono text-emerald-400 font-bold">Budget: ${inq.budget}</span>
+            <button onclick="showToast('Lead marked as contacted!')" class="px-3 py-1.5 rounded-lg bg-mmBlue/20 text-mmBlue hover:bg-mmBlue hover:text-white transition font-medium text-xs">
+              Contacted
+            </button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function exportInquiriesCSV() {
+      let csv = "ID,Name,Company,Email,Service,Budget,Date\n";
+      inquiries.forEach(i => {
+        csv += `"${i.id}","${i.name}","${i.company}","${i.email}","${i.service}","${i.budget}","${i.date}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mindmaps_client_proposals.csv';
+      a.click();
+      showToast('Client proposals exported to CSV!');
+    }
+
+    function switchTab(tab) {
+      document.getElementById('section-candidates').classList.add('hidden');
+      document.getElementById('section-jobs').classList.add('hidden');
+      document.getElementById('section-inquiries').classList.add('hidden');
+
+      const btnCandidates = document.getElementById('nav-candidates');
+      const btnJobs = document.getElementById('nav-jobs');
+      const btnInquiries = document.getElementById('nav-inquiries');
+
+      btnCandidates.className = "tab-btn px-4 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center gap-2 transition";
+      btnJobs.className = "tab-btn px-4 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center gap-2 transition";
+      btnInquiries.className = "tab-btn px-4 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 flex items-center gap-2 transition";
+
+      if (tab === 'candidates') {
+        document.getElementById('section-candidates').classList.remove('hidden');
+        btnCandidates.className = "tab-btn px-4 py-2 rounded-lg text-white bg-gradient-to-r from-mmBlue to-blue-600 shadow-md flex items-center gap-2";
+      } else if (tab === 'jobs') {
+        document.getElementById('section-jobs').classList.remove('hidden');
+        btnJobs.className = "tab-btn px-4 py-2 rounded-lg text-white bg-gradient-to-r from-emerald-500 to-teal-600 shadow-md flex items-center gap-2";
+      } else if (tab === 'inquiries') {
+        document.getElementById('section-inquiries').classList.remove('hidden');
+        btnInquiries.className = "tab-btn px-4 py-2 rounded-lg text-white bg-gradient-to-r from-mmOrange to-amber-600 shadow-md flex items-center gap-2";
+      }
+    }
+
+    // Init on load
+    updateKpis();
+    renderCandidates(candidates);
+    renderJobs();
+    renderInquiries();
+  </script>
+</body>
+</html>
