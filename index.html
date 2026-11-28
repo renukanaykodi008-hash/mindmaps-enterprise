@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mindmaps Technologies | Enterprise AI & Software Solutions</title>
+  <meta name="description" content="Mindmaps Technologies Bangalore - Enterprise AI Systems, Sovereign Cloud Architectures, and Real-Time IoT Telematics since 2012.">
+  <link rel="icon" href="https://mindmapstechnologies.com/images/favicon.ico">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mmtYellow: '#F8B604',
+            mmtOrange: '#EF7F1A',
+            mmtBlue: '#00A0E3',
+            mmtNavy: '#000033',
+            mmtDark: '#0A1128',
+            mmtSlate: '#1E293B',
+            cogBlue: '#000048',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & FontAwesome 6 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    
+    /* Cognizant Style Pill Button */
+    .btn-cognizant-cyan {
+      background-color: #00E5FF;
+      color: #000033;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+    .btn-cognizant-cyan:hover {
+      background-color: #00C8E0;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px rgba(0, 229, 255, 0.4);
+    }
+
+    .btn-mmt-orange {
+      background: linear-gradient(135deg, #EF7F1A 0%, #E24A24 100%);
+      color: #FFFFFF;
+      transition: all 0.25s ease;
+    }
+    .btn-mmt-orange:hover {
+      background: linear-gradient(135deg, #E24A24 0%, #C83815 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(239, 127, 26, 0.45);
+    }
+
+    /* Back To Top Floating / Footer Button */
+    .btn-back-to-top {
+      background-color: #000033;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.25s ease;
+    }
+    .btn-back-to-top:hover {
+      background-color: #00A0E3;
+      border-color: #00A0E3;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body id="top" class="bg-white text-slate-800 antialiased selection:bg-[#00E5FF] selection:text-slate-900">
+
+  <!-- ================= TOP UTILITY BAR (COGNIZANT BENCHMARK - NO WHATSAPP NUMBER) ================= -->
+  <div class="bg-white border-b border-slate-100 text-[11px] font-medium text-slate-600 py-1.5 px-4 sm:px-8">
+    <div class="max-w-[1536px] mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        <a href="mailto:business@mindmapstechnologies.com" class="flex items-center gap-1.5 hover:text-[#00A0E3] transition-colors">
+          <i class="fas fa-envelope text-mmtOrange"></i>
+          <span>business@mindmapstechnologies.com</span>
+        </a>
+      </div>
+
+      <!-- Top Right Cognizant Style Links & Language Dropdown -->
+      <div class="flex items-center gap-5">
+        <a href="careers.html" class="hover:text-[#00A0E3] transition-colors hidden sm:inline">Careers</a>
+        <a href="about.html" class="hover:text-[#00A0E3] transition-colors hidden sm:inline">News</a>
+        <a href="about.html" class="hover:text-[#00A0E3] transition-colors hidden md:inline">Events</a>
+        <a href="about.html" class="hover:text-[#00A0E3] transition-colors hidden lg:inline">Investors</a>
+
+        <!-- Cognizant Style Region & Language Selector -->
+        <div class="relative">
+          <button 
+            type="button" 
+            onclick="toggleRegionMenu()" 
+            class="flex items-center gap-1.5 px-2.5 py-1 rounded-md hover:bg-slate-100 text-slate-700 font-bold text-[11px] transition-colors cursor-pointer"
+            id="regionBtn"
+          >
+            <i class="fas fa-globe text-slate-500"></i>
+            <span id="currentRegionLabel">IN-EN</span>
+            <i class="fas fa-chevron-down text-[9px] text-slate-400"></i>
+          </button>
+
+          <!-- MULTI-COLUMN COUNTRY & LANGUAGE MODAL (EXACT MATCH TO COGNIZANT SCREENSHOT WITH REAL FLAGS) -->
+          <div 
+            id="regionMenuModal" 
+            class="hidden absolute right-0 top-full mt-2 w-[850px] max-w-[95vw] bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 z-50 overflow-hidden text-xs"
+          >
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+              <span class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                <i class="fas fa-globe text-[#00A0E3]"></i> Choose Your Region & Language
+              </span>
+              <button onclick="toggleRegionMenu()" class="text-slate-400 hover:text-slate-700">
+                <i class="fas fa-times text-sm"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-h-[460px] overflow-y-auto pr-2">
+              
+              <!-- Column 1: Americas & Middle East -->
+              <div>
+                <h5 class="font-extrabold uppercase tracking-wider text-slate-900 text-[11px] pb-2 border-b border-slate-100 mb-2.5">Americas</h5>
+                <ul class="space-y-2 text-slate-600 text-[11px]">
+                  <li><a href="javascript:void(0)" onclick="selectRegion('AR-ES', 'Argentina')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/ar.png" width="16" height="11" alt="Argentina" class="rounded-xs shadow-2xs"> Argentina</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('BR-PT', 'Brazil')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/br.png" width="16" height="11" alt="Brazil" class="rounded-xs shadow-2xs"> Brazil</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('CA-EN', 'Canada')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/ca.png" width="16" height="11" alt="Canada" class="rounded-xs shadow-2xs"> Canada (En | Fr)</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('CR-ES', 'Costa Rica')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/cr.png" width="16" height="11" alt="Costa Rica" class="rounded-xs shadow-2xs"> Costa Rica</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('SV-ES', 'El Salvador')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/sv.png" width="16" height="11" alt="El Salvador" class="rounded-xs shadow-2xs"> El Salvador</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('MX-ES', 'Mexico')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/mx.png" width="16" height="11" alt="Mexico" class="rounded-xs shadow-2xs"> Mexico</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('US-EN', 'United States')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/us.png" width="16" height="11" alt="United States" class="rounded-xs shadow-2xs"> United States</a></li>
+                </ul>
+
+                <h5 class="font-extrabold uppercase tracking-wider text-slate-900 text-[11px] pb-2 border-b border-slate-100 mt-5 mb-2.5">Middle East</h5>
+                <ul class="space-y-2 text-slate-600 text-[11px]">
+                  <li><a href="javascript:void(0)" onclick="selectRegion('ME-EN', 'Middle East')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><i class="fas fa-globe text-slate-400 text-xs w-4"></i> Visit our Regional Website</a></li>
+                </ul>
+              </div>
+
+              <!-- Column 2: Europe -->
+              <div>
+                <h5 class="font-extrabold uppercase tracking-wider text-slate-900 text-[11px] pb-2 border-b border-slate-100 mb-2.5">Europe</h5>
+                <ul class="space-y-2 text-slate-600 text-[11px]">
+                  <li><a href="javascript:void(0)" onclick="selectRegion('BE-NL', 'Belgium')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/be.png" width="16" height="11" alt="Belgium" class="rounded-xs shadow-2xs"> Belgium</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('DK-DA', 'Denmark')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/dk.png" width="16" height="11" alt="Denmark" class="rounded-xs shadow-2xs"> Denmark</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('FI-FI', 'Finland')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/fi.png" width="16" height="11" alt="Finland" class="rounded-xs shadow-2xs"> Finland</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('FR-FR', 'France')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/fr.png" width="16" height="11" alt="France" class="rounded-xs shadow-2xs"> France</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('DE-DE', 'Germany')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/de.png" width="16" height="11" alt="Germany" class="rounded-xs shadow-2xs"> Germany</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('HU-HU', 'Hungary')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/hu.png" width="16" height="11" alt="Hungary" class="rounded-xs shadow-2xs"> Hungary</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('IT-IT', 'Italy')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/it.png" width="16" height="11" alt="Italy" class="rounded-xs shadow-2xs"> Italy</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('NO-NO', 'Norway')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/no.png" width="16" height="11" alt="Norway" class="rounded-xs shadow-2xs"> Norway</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('PL-PL', 'Poland')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/pl.png" width="16" height="11" alt="Poland" class="rounded-xs shadow-2xs"> Poland</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('ES-ES', 'Spain')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/es.png" width="16" height="11" alt="Spain" class="rounded-xs shadow-2xs"> Spain</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('SE-SV', 'Sweden')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/se.png" width="16" height="11" alt="Sweden" class="rounded-xs shadow-2xs"> Sweden</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('CH-DE', 'Switzerland')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/ch.png" width="16" height="11" alt="Switzerland" class="rounded-xs shadow-2xs"> Switzerland (Fr | En | De)</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('NL-NL', 'Netherlands')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/nl.png" width="16" height="11" alt="Netherlands" class="rounded-xs shadow-2xs"> The Netherlands</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('UK-EN', 'UK & Ireland')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/gb.png" width="16" height="11" alt="United Kingdom" class="rounded-xs shadow-2xs"> United Kingdom & Ireland</a></li>
+                </ul>
+              </div>
+
+              <!-- Column 3: Asia Pacific -->
+              <div>
+                <h5 class="font-extrabold uppercase tracking-wider text-slate-900 text-[11px] pb-2 border-b border-slate-100 mb-2.5">Asia Pacific</h5>
+                <ul class="space-y-2 text-slate-600 text-[11px]">
+                  <li><a href="javascript:void(0)" onclick="selectRegion('AU-EN', 'Australia')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/au.png" width="16" height="11" alt="Australia" class="rounded-xs shadow-2xs"> Australia & New Zealand</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('CN-ZH', 'China')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/cn.png" width="16" height="11" alt="China" class="rounded-xs shadow-2xs"> China (En | 中文)</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('HK-ZH', 'Hong Kong')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/hk.png" width="16" height="11" alt="Hong Kong" class="rounded-xs shadow-2xs"> Hong Kong SAR</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('IN-EN', 'India')" class="hover:text-[#00A0E3] flex items-center gap-2.5 font-bold text-[#00A0E3]"><img src="https://flagcdn.com/w20/in.png" width="16" height="11" alt="India" class="rounded-xs shadow-2xs"> India (IN-EN)</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('JP-JA', 'Japan')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/jp.png" width="16" height="11" alt="Japan" class="rounded-xs shadow-2xs"> Japan (日本語)</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('MY-EN', 'Malaysia')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/my.png" width="16" height="11" alt="Malaysia" class="rounded-xs shadow-2xs"> Malaysia</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('PH-EN', 'Philippines')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/ph.png" width="16" height="11" alt="Philippines" class="rounded-xs shadow-2xs"> Philippines</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('SG-EN', 'Singapore')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/sg.png" width="16" height="11" alt="Singapore" class="rounded-xs shadow-2xs"> Singapore</a></li>
+                  <li><a href="javascript:void(0)" onclick="selectRegion('TH-TH', 'Thailand')" class="hover:text-[#00A0E3] flex items-center gap-2.5"><img src="https://flagcdn.com/w20/th.png" width="16" height="11" alt="Thailand" class="rounded-xs shadow-2xs"> Thailand</a></li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN NAVIGATION (CLEAN LOGO ONLY - NO DUPLICATE TEXT) ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
+      
+      <!-- CLEAN LOGO ONLY (Exact user request: removed duplicate text next to logo) -->
+      <a href="#home" class="flex items-center">
+        <img 
+          src="https://mindmapstechnologies.com/images/logo/mmt_logo.png" 
+          alt="Mindmaps Technologies" 
+          class="h-11 sm:h-12 w-auto object-contain"
+          onerror="this.onerror=null; this.src='https://mindmapstechnologies.com/images/favicon.ico';"
+        />
+      </a>
+
+      <!-- MAIN NAVIGATION LINKS WITH CURSOR HOVER DROPDOWNS ("Cursor ittini alva adu option beku") -->
+      <nav class="hidden lg:flex items-center gap-8 text-[13px] font-bold text-slate-800">
+        
+        <!-- Industries Dropdown -->
+        <div class="relative group py-2">
+          <a href="industries.html" class="hover:text-[#00A0E3] transition-colors flex items-center gap-1 cursor-pointer">
+            <span>Industries</span>
+            <i class="fas fa-chevron-down text-[9px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
+          </a>
+          <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 absolute top-full left-0 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-3 z-50">
+            <a href="industries.html#retail" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Retail & E-Commerce</a>
+            <a href="industries.html#automotive" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Automotive & Fleet Telematics</a>
+            <a href="industries.html#fintech" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Banking & FinTech</a>
+            <a href="industries.html#healthcare" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Healthcare & Life Sciences</a>
+            <a href="industries.html#manufacturing" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Smart Manufacturing 4.0</a>
+            <a href="industries.html#energy" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Energy & Clean Tech</a>
+          </div>
+        </div>
+
+        <!-- Services Dropdown -->
+        <div class="relative group py-2">
+          <a href="services.html" class="hover:text-[#00A0E3] transition-colors flex items-center gap-1 cursor-pointer">
+            <span>Services</span>
+            <i class="fas fa-chevron-down text-[9px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
+          </a>
+          <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 absolute top-full left-0 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 py-3 z-50">
+            <a href="services.html#ai" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Autonomous Agentic AI & LLMs</a>
+            <a href="services.html#cloud" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Sovereign Cloud & Microservices</a>
+            <a href="services.html#iot" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Connected IoT Telematics & Edge</a>
+            <a href="services.html#digital-products" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Digital Product Engineering</a>
+            <a href="services.html#vision" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Edge Computer Vision (60 fps)</a>
+            <a href="services.html#devsecops" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">DevSecOps & Cyber Defense</a>
+          </div>
+        </div>
+
+        <!-- Insights Dropdown -->
+        <div class="relative group py-2">
+          <a href="#thought-leadership" class="hover:text-[#00A0E3] transition-colors flex items-center gap-1 cursor-pointer">
+            <span>Insights</span>
+            <i class="fas fa-chevron-down text-[9px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
+          </a>
+          <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 absolute top-full left-0 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-3 z-50">
+            <a href="#case-studies" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Enterprise Case Studies</a>
+            <a href="#thought-leadership" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Thought Leadership Brochures</a>
+            <a href="#thought-leadership" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Agentic AI Video Insights</a>
+            <a href="#thought-leadership" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">SDLC Research White Papers</a>
+          </div>
+        </div>
+
+        <!-- About Dropdown -->
+        <div class="relative group py-2">
+          <a href="about.html" class="hover:text-[#00A0E3] transition-colors flex items-center gap-1 cursor-pointer">
+            <span>About</span>
+            <i class="fas fa-chevron-down text-[9px] text-slate-400 group-hover:rotate-180 transition-transform"></i>
+          </a>
+          <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 absolute top-full left-0 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-3 z-50">
+            <a href="about.html" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Corporate Overview</a>
+            <a href="about.html#leadership" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">75+ Years Combined Leadership</a>
+            <a href="about.html#why-choose-us" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Why Choose Mindmaps</a>
+            <a href="careers.html" class="block px-4 py-2 hover:bg-slate-50 text-slate-700 hover:text-[#00A0E3] font-semibold text-xs">Careers & Culture</a>
+          </div>
+        </div>
+
+      </nav>
+
+      <!-- Search Input (Cognizant Style Search Bar in Navbar) -->
+      <div class="flex items-center gap-3">
+        <div class="relative hidden sm:block">
+          <input 
+            type="text" 
+            placeholder="Search" 
+            class="w-48 xl:w-60 px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-xs focus:outline-none focus:border-[#00A0E3] pr-8"
+            onkeydown="if(event.key==='Enter') openSearchModal()"
+          />
+          <button onclick="openSearchModal()" class="absolute right-3 top-2.5 text-slate-400 hover:text-[#00A0E3]">
+            <i class="fas fa-search text-xs"></i>
+          </button>
+        </div>
+
+        <a href="contact.html" class="px-5 py-2 rounded-full btn-mmt-orange font-bold text-xs uppercase tracking-wider shadow-sm">
+          <span>Let's Talk</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= COGNIZANT STYLE HERO: FULL-WIDTH FUTURISTIC WALLPAPER + CONTENT OVERLAY ================= -->
+  <section id="home" class="relative min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] flex flex-col justify-between overflow-hidden bg-slate-900">
+    
+    <!-- WALLPAPER IMAGE (High-res futuristic architecture & modern glass city matching Cognizant benchmark) -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85" 
+        alt="Mindmaps Enterprise AI & Cloud Architecture" 
+        class="w-full h-full object-cover object-center"
+      />
+      <!-- Futuristic Cyan / Blue Cyber Mesh & Gradient Overlay (Cognizant Style) -->
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/60 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+      <!-- Subtle Cyan Parametric Glow Accent -->
+      <div class="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-[#00E5FF]/20 rounded-full blur-[140px] pointer-events-none"></div>
+    </div>
+
+    <!-- HERO CONTENT (Clean, bold, Cognizant typography overlay) -->
+    <div class="relative z-10 max-w-[1536px] mx-auto px-4 sm:px-8 pt-20 sm:pt-28 pb-12 w-full">
+      <div class="max-w-2xl space-y-5">
+        
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#00E5FF] text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-[#00E5FF] animate-ping"></span>
+          <span>Enterprise AI & Sovereign Cloud</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.08]">
+          We're an AI Builder
+        </h1>
+
+        <p class="text-lg sm:text-2xl text-slate-200 font-normal leading-relaxed">
+          Bridging the gap from AI to enterprise impact.
+        </p>
+
+        <div class="pt-2">
+          <a href="#capabilities" class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full btn-cognizant-cyan text-sm font-extrabold uppercase tracking-wide shadow-xl">
+            <span>Let's build</span>
+            <i class="fas fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- HORIZONTAL OVERLAPPING CARDS ACROSS BOTTOM OF WALLPAPER (EXACT MATCH TO COGNIZANT SCREENSHOT) -->
+    <div class="relative z-10 max-w-[1536px] mx-auto px-4 sm:px-8 pb-8 w-full">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <!-- Bottom Card 1: Connect Physical & Digital -->
+        <div class="group rounded-2xl overflow-hidden bg-white/95 backdrop-blur-md border border-white/20 p-4 shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="relative h-28 rounded-xl overflow-hidden mb-3 bg-slate-900">
+            <img 
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" 
+              alt="Connect physical & digital" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent"></div>
+          </div>
+          <h4 class="text-xs font-bold text-slate-900 group-hover:text-[#00A0E3] transition-colors leading-snug">
+            Connect physical & digital with IoT telematics
+          </h4>
+        </div>
+
+        <!-- Bottom Card 2: Autonomous Agentic AI -->
+        <div class="group rounded-2xl overflow-hidden bg-white/95 backdrop-blur-md border border-white/20 p-4 shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="relative h-28 rounded-xl overflow-hidden mb-3 bg-slate-900">
+            <img 
+              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" 
+              alt="Agentic AI systems" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent"></div>
+          </div>
+          <h4 class="text-xs font-bold text-slate-900 group-hover:text-[#00A0E3] transition-colors leading-snug">
+            Agentic AI: Autonomous multi-agent reasoning
+          </h4>
+        </div>
+
+        <!-- Bottom Card 3: Sovereign Cloud -->
+        <div class="group rounded-2xl overflow-hidden bg-white/95 backdrop-blur-md border border-white/20 p-4 shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="relative h-28 rounded-xl overflow-hidden mb-3 bg-slate-900">
+            <img 
+              src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" 
+              alt="Sovereign Cloud" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent"></div>
+          </div>
+          <h4 class="text-xs font-bold text-slate-900 group-hover:text-[#00A0E3] transition-colors leading-snug">
+            Sovereign Cloud & High-concurrency microservices
+          </h4>
+        </div>
+
+        <!-- Bottom Card 4: Bengaluru Delivery Pod -->
+        <div class="group rounded-2xl overflow-hidden bg-white/95 backdrop-blur-md border border-white/20 p-4 shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="relative h-28 rounded-xl overflow-hidden mb-3 bg-slate-900">
+            <img 
+              src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" 
+              alt="Bengaluru Pod" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent"></div>
+          </div>
+          <h4 class="text-xs font-bold text-slate-900 group-hover:text-[#00A0E3] transition-colors leading-snug">
+            Bengaluru delivery center with 75+ yrs leadership
+          </h4>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= CORE CAPABILITIES (6 ENGINEERING PILLARS) ================= -->
+  <section id="capabilities" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fas fa-cubes-stacked text-mmtOrange"></i>
+          <span>Core Capabilities</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          Architecting Next-Generation <span class="text-[#00A0E3]">Digital Capabilities</span>
+        </h2>
+        <div class="w-20 h-1.5 bg-mmtOrange mx-auto mt-4 mb-4 rounded-full"></div>
+        <p class="text-sm sm:text-base text-slate-600 font-medium leading-relaxed">
+          From autonomous agentic workflows and sovereign cloud foundations to low-latency IoT mesh, our dedicated engineering pods build hardened solutions for enterprise scale.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Pillar 1: Agentic AI -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-[#00A0E3] hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-100 text-[#00A0E3] flex items-center justify-center text-xl mb-5 group-hover:bg-[#00A0E3] group-hover:text-white transition-colors">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Autonomous Systems</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#00A0E3] transition-colors">
+              Agentic AI & Cognitive Automation
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Multi-agent autonomous orchestration, deterministic guardrails, retrieval-augmented generation (RAG) with vector knowledge databases, and custom domain LLM fine-tuning.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-200/60">
+            <a href="services.html#ai" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00A0E3] group-hover:translate-x-1 transition-transform">
+              <span>Explore Capability</span>
+              <i class="fas fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Sovereign Cloud -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-mmtOrange hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-mmtOrange flex items-center justify-center text-xl mb-5 group-hover:bg-mmtOrange group-hover:text-white transition-colors">
+              <i class="fas fa-cloud"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Resilient Infrastructure</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-mmtOrange transition-colors">
+              Sovereign Cloud & High-Availability Infra
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Multi-cloud resilience across AWS, Microsoft Azure, and GCP. High-throughput Kubernetes clusters, microservices decomposition, serverless execution, and automated disaster recovery.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-200/60">
+            <a href="services.html#cloud" class="inline-flex items-center gap-1.5 text-xs font-bold text-mmtOrange group-hover:translate-x-1 transition-transform">
+              <span>Explore Capability</span>
+              <i class="fas fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Connected IoT -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-5 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+              <i class="fas fa-tower-broadcast"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Connected Hardware</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
+              Connected IoT Telematics & Edge Mesh
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Industrial edge telemetry, low-latency MQTT/Kafka streaming protocols, cold-chain GPS compliance, automated geofencing, and remote hardware firmware updates (OTA).
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-200/60">
+            <a href="services.html#iot" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 group-hover:translate-x-1 transition-transform">
+              <span>Explore Capability</span>
+              <i class="fas fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pillar 4: Digital Product Engineering -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-purple-500 hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-5 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Product Platforms</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
+              Enterprise Digital Product Engineering
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Full-lifecycle web and mobile application engineering, reactive distributed platforms, scalable GraphQL/REST gateways, multi-tenant SaaS architectures, and legacy modernization.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-200/60">
+            <a href="services.html#digital-products" class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform">
+              <span>Explore Capability</span>
+              <i class="fas fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pillar 5: Computer Vision -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-cyan-500 hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-cyan-100 text-cyan-600 flex items-center justify-center text-xl mb-5 group-hover:bg-cyan-600 group-hover:text-white transition-colors">
+              <i class="fas fa-eye"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Visual Intelligence</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-cyan-600 transition-colors">
+              Computer Vision & Edge AI Diagnostics
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Real-time video analytics, automated optical inspection (AOI) on industrial assembly lines running at 60 fps, facial biometric authentication, and document OCR intelligence.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-200/60">
+            <a href="services.html#vision" class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 group-hover:translate-x-1 transition-transform">
+              <span>Explore Capability</span>
+              <i class="fas fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Pillar 6: DevSecOps -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-rose-500 hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-5 group-hover:bg-rose-600 group-hover:text-white transition-colors">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Cybersecurity & Trust</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-rose-600 transition-colors">
+              DevSecOps & Enterprise Cyber Defense
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Zero-Trust identity architecture, automated vulnerability scanning in CI/CD pipelines, cryptographic data encryption, and SOC-2 / PCI-DSS compliance audits.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-200/60">
+            <a href="services.html#devsecops" class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 group-hover:translate-x-1 transition-transform">
+              <span>Explore Capability</span>
+              <i class="fas fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ABOUT US (EXECUTIVE PROSE) ================= -->
+  <section id="about" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 group bg-slate-900">
+            <img 
+              src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80" 
+              alt="Mindmaps Technologies Executive Leadership Team" 
+              class="w-full h-[420px] sm:h-[480px] object-cover group-hover:scale-105 transition-transform duration-700"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none"></div>
+
+            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-2xl glass-dark border border-white/10 text-white">
+              <div class="text-[11px] font-black uppercase tracking-wider text-mmtYellow">Bengaluru, India Hub</div>
+              <div class="text-xs font-semibold text-slate-200 mt-1">
+                75+ collective leadership years guiding Tier-1 global digital transformation programs.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-[#00A0E3] text-xs font-bold uppercase tracking-wider">
+            <i class="fas fa-building"></i>
+            <span>Corporate Provenance</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+            Pioneering Enterprise Engineering <span class="text-mmtOrange">Since 2012</span>
+          </h2>
+
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
+            Headquartered in Bangalore's premier technology corridor, Mindmaps Technologies Pvt. Ltd. was founded in 2012 by seasoned IT leaders who previously spearheaded digital initiatives across Tier-1 global firms.
+          </p>
+
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
+            Over the past 12+ years, we have built a sterling track record serving high-growth startups and established enterprises across North America, Europe, the Middle East, and India. Our engineers combine deep domain acumen with modern AI, cloud-native frameworks, and IoT data pipelines to deliver tangible bottom-line value.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <div class="w-9 h-9 rounded-xl bg-sky-100 text-[#00A0E3] flex items-center justify-center text-base mb-2.5">
+                <i class="fas fa-bullseye"></i>
+              </div>
+              <h4 class="text-xs font-bold text-slate-900">Our Mission</h4>
+              <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                Empower businesses with deterministic AI and resilient software architectures.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-mmtOrange flex items-center justify-center text-base mb-2.5">
+                <i class="fas fa-compass"></i>
+              </div>
+              <h4 class="text-xs font-bold text-slate-900">Our Vision</h4>
+              <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                Be the most trusted global engineering co-pilot for high-concurrency cloud and AI.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+              <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-base mb-2.5">
+                <i class="fas fa-handshake"></i>
+              </div>
+              <h4 class="text-xs font-bold text-slate-900">Our Values</h4>
+              <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+                Uncompromising engineering rigor, delivery transparency, and quantifiable ROI.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= INDUSTRIES WE TRANSFORM ================= -->
+  <section id="industries" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-[#00A0E3] text-xs font-bold uppercase tracking-wider mb-3">
+            <i class="fas fa-industry"></i>
+            <span>Domain Specialization</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+            Industries We Transform With <span class="text-mmtOrange">Purpose-Built Tech</span>
+          </h2>
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base max-w-md font-medium leading-relaxed">
+          From multi-outlet retail leaders to interstate automotive fleet networks, our Bangalore pods deliver domain-hardened architectures.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Retail -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-mmtOrange hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 group-hover:bg-amber-100 text-mmtOrange flex items-center justify-center text-xl mb-5 transition-colors">
+              <i class="fas fa-store"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Retail & Consumer Goods</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-mmtOrange transition-colors">
+              Omnichannel Commerce & POS Cloud Sync
+            </h3>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+              Unified digital ordering engines, automated delivery routing, multi-warehouse stock synchronization, and customer loyalty portals.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-200/60">
+              <a href="industries.html#retail" class="inline-flex items-center gap-1.5 text-xs font-bold text-mmtOrange group-hover:translate-x-1 transition-transform">
+                <span>View Solutions</span>
+                <i class="fas fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Automotive -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-[#00A0E3] hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 group-hover:bg-sky-100 text-[#00A0E3] flex items-center justify-center text-xl mb-5 transition-colors">
+              <i class="fas fa-truck-moving"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Automotive & Supply Chain</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#00A0E3] transition-colors">
+              IoT Telematics & Real-Time Fleet Pods
+            </h3>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+              Edge telemetry data streams, cold-chain temperature compliance, automated geofencing, driver behavior telemetry, and fuel diagnostics.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-200/60">
+              <a href="industries.html#automotive" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#00A0E3] group-hover:translate-x-1 transition-transform">
+                <span>View Solutions</span>
+                <i class="fas fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FinTech -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-emerald-500 hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 group-hover:bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-5 transition-colors">
+              <i class="fas fa-building-columns"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Banking & FinTech</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
+              Secure Financial Workflows & AI Ingestion
+            </h3>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+              High-concurrency payment gateway routing, automated KYC document parsing, fraud anomaly detection pipelines, and SOC-2 audit compliance.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-200/60">
+              <a href="industries.html#fintech" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 group-hover:translate-x-1 transition-transform">
+                <span>View Solutions</span>
+                <i class="fas fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Healthcare -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-cyan-500 hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-cyan-50 group-hover:bg-cyan-100 text-cyan-600 flex items-center justify-center text-xl mb-5 transition-colors">
+              <i class="fas fa-heart-pulse"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Healthcare & Diagnostics</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-cyan-600 transition-colors">
+              Connected Health Telemetry & Gateways
+            </h3>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+              Real-time patient monitoring gateway protocols, hospital records sync, diagnostic telemetry portals, and HIPAA-compliant data encryption.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-200/60">
+              <a href="industries.html#healthcare" class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 group-hover:translate-x-1 transition-transform">
+                <span>View Solutions</span>
+                <i class="fas fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manufacturing -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-purple-500 hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-purple-50 group-hover:bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-5 transition-colors">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Industry 4.0 & Robotics</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-purple-600 transition-colors">
+              Edge Computer Vision & Automated Inspection
+            </h3>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+              Factory sensor grid integration, automated micro-solder inspection on assembly lines at 60 fps, and vibration telemetry to forecast mechanical failure.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-200/60">
+              <a href="industries.html#manufacturing" class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-600 group-hover:translate-x-1 transition-transform">
+                <span>View Solutions</span>
+                <i class="fas fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Energy -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 hover:border-amber-500 hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 group-hover:bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-5 transition-colors">
+              <i class="fas fa-solar-panel"></i>
+            </div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-1">Energy & Clean Tech</div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-600 transition-colors">
+              Smart Energy Grid Monitoring & Substation Telemetry
+            </h3>
+            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+              Industrial telemetry pods, power load monitoring, renewable solar farm performance tracking, and automated fault alert relays.
+            </p>
+            <div class="mt-4 pt-3 border-t border-slate-200/60">
+              <a href="industries.html#energy" class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 group-hover:translate-x-1 transition-transform">
+                <span>View Solutions</span>
+                <i class="fas fa-arrow-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CASE STUDIES & CLIENT IMPACT ================= -->
+  <section id="case-studies" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fas fa-trophy text-emerald-600"></i>
+          <span>Verified Deployments</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          Featured Enterprise <span class="text-mmtOrange">Case Studies</span>
+        </h2>
+        <div class="w-20 h-1.5 bg-mmtOrange mx-auto mt-4 mb-4 rounded-full"></div>
+        <p class="text-sm sm:text-base text-slate-600 font-medium leading-relaxed">
+          Tangible business outcomes delivered across cloud modernizations, IoT telematics, and digital product engineering.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Case Study 1: Retail Omnichannel (Amma's Pastries) -->
+        <div class="group rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden bg-slate-900">
+              <img 
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" 
+                alt="Amma's Pastries Omnichannel E-Commerce Dashboard" 
+                class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-amber-400 text-[10px] font-bold uppercase tracking-wider border border-white/10">
+                Retail Omnichannel
+              </span>
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <span class="text-[11px] font-bold text-amber-300 uppercase">Amma's Pastries</span>
+                <h4 class="text-base font-bold text-white mt-0.5 leading-snug">Multi-Store Cloud Ordering Engine</h4>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-xs text-slate-600 leading-relaxed font-normal">
+                Engineered unified ordering microservices connecting 50+ brick-and-mortar bakeries with real-time POS inventory synchronization and dynamic delivery tracking.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-black text-emerald-600">+185% Online Sales</span>
+            <a href="#quote" class="text-xs font-bold text-[#00A0E3] hover:underline flex items-center gap-1">
+              Read Study <i class="fas fa-arrow-right text-[9px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Case Study 2: Interstate Fleet IoT Telematics (Fleet Logix) -->
+        <div class="group rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden bg-slate-900">
+              <img 
+                src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80" 
+                alt="Interstate Fleet IoT Telematics & Cold-Chain Tracking" 
+                class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-sky-400 text-[10px] font-bold uppercase tracking-wider border border-white/10">
+                Fleet Telematics
+              </span>
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <span class="text-[11px] font-bold text-sky-300 uppercase">Fleet Logix</span>
+                <h4 class="text-base font-bold text-white mt-0.5 leading-snug">25,000+ Real-Time Vehicle Mesh</h4>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-xs text-slate-600 leading-relaxed font-normal">
+                Deployed ultra-low-latency MQTT telemetry pipelines streaming GPS, fuel levels, engine diagnostics, and cold-chain temperature telemetry with zero packet drop.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-black text-sky-600">25K+ Active Nodes</span>
+            <a href="#quote" class="text-xs font-bold text-[#00A0E3] hover:underline flex items-center gap-1">
+              Read Study <i class="fas fa-arrow-right text-[9px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Case Study 3: Smart Clean Tech Power Grid (R V Power) -->
+        <div class="group rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 overflow-hidden bg-slate-900">
+              <img 
+                src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80" 
+                alt="Solar Renewable Power Grid Monitoring & Substation Telemetry" 
+                class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-amber-400 text-[10px] font-bold uppercase tracking-wider border border-white/10">
+                Energy & Clean Tech
+              </span>
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <span class="text-[11px] font-bold text-amber-300 uppercase">R V Power Solutions</span>
+                <h4 class="text-base font-bold text-white mt-0.5 leading-snug">Substation Telemetry & Solar Analytics</h4>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-xs text-slate-600 leading-relaxed font-normal">
+                Engineered edge monitoring gateways across 500+ commercial installations with automated fault detection relays and predictive power output modeling.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-black text-amber-600">500+ Solar Arrays</span>
+            <a href="#quote" class="text-xs font-bold text-[#00A0E3] hover:underline flex items-center gap-1">
+              Read Study <i class="fas fa-arrow-right text-[9px]"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= THOUGHT LEADERSHIP ================= -->
+  <section id="thought-leadership" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      
+      <div class="mb-12 space-y-2">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2">
+          <i class="fas fa-lightbulb"></i>
+          <span>Knowledge & Innovation Hub</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
+          Thought Leadership
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base font-normal max-w-2xl">
+          Architectural insights and expert perspectives on enterprise AI, sovereign cloud, and industrial automation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Brochure -->
+        <div class="rounded-3xl bg-slate-100 p-7 flex flex-col justify-between hover:shadow-xl transition-all duration-300 border border-slate-200/80 group">
+          <div class="space-y-3.5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white text-slate-800 text-xs font-bold shadow-xs">
+              Architectural Brochure
+            </span>
+            <h3 class="text-xl font-black text-slate-900 leading-snug group-hover:text-mmtOrange transition-colors">
+              Powering The Future Of Industrial & IoT Solutions
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              Explore our architectural blueprint on edge sensor networks, telemetry buses, cold-chain GPS compliance, and predictive maintenance.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-slate-200/60 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
+              <i class="fas fa-file-pdf text-rose-500 text-base"></i>
+              <span>PDF • 14 Pages</span>
+            </div>
+            <a href="#quote" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5">
+              <span>Download</span>
+              <i class="fas fa-arrow-down text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Video Insight -->
+        <div class="relative rounded-3xl bg-slate-950 text-white overflow-hidden p-7 flex flex-col justify-between hover:shadow-xl transition-all duration-300 border border-slate-800 group">
+          <div class="absolute -top-20 -right-20 w-64 h-64 bg-[#00A0E3]/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-white text-xs font-bold border border-white/20">
+                Video Insight
+              </span>
+              <span class="text-xs text-[#00A0E3] font-bold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#00A0E3] animate-ping"></span>
+                <span>Bengaluru Pod</span>
+              </span>
+            </div>
+            <h3 class="text-xl font-black text-white leading-snug group-hover:text-[#00A0E3] transition-colors">
+              Introducing Agentic AI: Autonomous Digital Systems
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+              Watch our technical leadership walk through the architecture of autonomous multi-agent pipelines and domain LLMs designed for enterprise operations.
+            </p>
+          </div>
+          <div class="relative z-10 mt-6 pt-5 border-t border-slate-800 flex items-center justify-between">
+            <button onclick="openVideoInsightModal()" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#00A0E3] hover:bg-sky-500 text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-lg">
+              <i class="fas fa-play text-xs"></i>
+              <span>Watch Video (3 Min)</span>
+            </button>
+            <span class="text-xs text-slate-400 font-mono">1080p HD</span>
+          </div>
+        </div>
+
+        <!-- White Paper -->
+        <div class="relative rounded-3xl bg-slate-900 text-white overflow-hidden p-7 flex flex-col justify-between hover:shadow-xl transition-all duration-300 border border-slate-800 group">
+          <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 space-y-3.5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white text-slate-950 text-xs font-bold shadow-xs">
+              White Paper
+            </span>
+            <h3 class="text-xl font-black text-white leading-snug group-hover:text-emerald-400 transition-colors">
+              Software Engineering with Agentic AI & Enterprise RAG
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+              A comprehensive technical white paper exploring deterministic guardrails, vector embeddings, and autonomous software development lifecycle integration.
+            </p>
+          </div>
+          <div class="relative z-10 mt-6 pt-5 border-t border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-400">
+              <i class="fas fa-book-open text-emerald-400 text-base"></i>
+              <span>Research • Q4 2026</span>
+            </div>
+            <a href="#quote" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5">
+              <span>Read Paper</span>
+              <i class="fas fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= WHY CHOOSE US & REAL TESTIMONIALS ================= -->
+  <section id="why-choose-us" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 text-[#00A0E3] text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fas fa-medal"></i>
+          <span>The Mindmaps Advantage</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          Why Visionary Leaders <span class="text-mmtOrange">Choose Us</span>
+        </h2>
+        <div class="w-20 h-1.5 bg-mmtOrange mx-auto mt-4 mb-4 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- 4 Reasons Stack -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center flex-shrink-0 text-xl shadow-md">
+              <i class="fas fa-award"></i>
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-slate-900 uppercase tracking-wide mb-0.5">
+                75+ Years Combined Executive Leadership
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                Our technology directors bring over seven decades of collective Tier-1 engineering experience, guiding enterprise roadmaps from architecture discovery to resilient multi-region deployments.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#00A0E3] text-white flex items-center justify-center flex-shrink-0 text-xl shadow-md">
+              <i class="fas fa-users-gear"></i>
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-slate-900 uppercase tracking-wide mb-0.5">
+                Dedicated Bengaluru Engineering Pods
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                High-velocity product pods embedded with domain specialists, full-stack architects, and QA automation engineers delivering with predictable velocity and agile governance.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 text-xl shadow-md">
+              <i class="fas fa-microchip"></i>
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-slate-900 uppercase tracking-wide mb-0.5">
+                Enterprise AI & Sovereign Cloud Tech Stack
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                We engineer future-proof platforms leveraging modern LLM orchestrations, distributed cloud-native microservices, and hardened IoT telemetry pipelines.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center flex-shrink-0 text-xl shadow-md">
+              <i class="fas fa-headset"></i>
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-slate-900 uppercase tracking-wide mb-0.5">
+                Rigorous 99.98% SLA & 24/7 Dedicated Support
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                Unwavering commitment to operational excellence with round-the-clock proactive monitoring, rapid incident response, and transparent real-time communication.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- High-Tech Workspace Visual -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-200 group bg-slate-900">
+            <img 
+              src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1000&q=80" 
+              alt="Mindmaps Bangalore High Performance Tech Workspace" 
+              class="w-full h-[400px] object-cover group-hover:scale-105 transition-transform duration-700"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none"></div>
+
+            <div class="absolute bottom-6 left-6 right-6 p-4 rounded-2xl glass-dark border border-white/10 text-white">
+              <div class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Guaranteed Governance</div>
+              <div class="text-xs font-semibold text-slate-200 mt-1">
+                Zero lock-in architectures built with open standards, clean microservices, and automated testing coverage.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Real Client Testimonials Strip -->
+      <div class="mt-14 pt-12 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed italic">
+            "Mindmaps provided an expertise that never failed to impress. Their skilful team provided a level of direction that was both disciplined and creative. Our website has received positive feedback from across the globe."
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-900 font-bold text-xs flex items-center justify-center">NR</div>
+            <div>
+              <div class="text-xs font-bold text-slate-900">Narendra Reddy</div>
+              <div class="text-[11px] text-mmtOrange font-semibold">Chief Executive Officer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs">
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed italic">
+            "We open our hearts out to write in depth that we are happy customers. Your continuous support with high patience has helped us build a refined product. Our customers truly benefit from the E-commerce platform built for us."
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-orange-100 text-orange-900 font-bold text-xs flex items-center justify-center">AP</div>
+            <div>
+              <div class="text-xs font-bold text-slate-900">Abhinash</div>
+              <div class="text-[11px] text-mmtOrange font-semibold">Amma's Pastries (50+ Locations)</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CAREERS BANNER ================= -->
+  <section id="careers" class="py-20 bg-white">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      
+      <div class="relative bg-slate-950 rounded-[36px] overflow-hidden p-8 sm:p-12 lg:p-14 border border-slate-800 shadow-2xl">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+          
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/80 border border-purple-700/50 text-purple-300 text-xs font-bold uppercase tracking-wider">
+              <span>Careers & Life at Mindmaps</span>
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-[1.15]">
+              Build your future with Mindmaps
+            </h2>
+
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-lg font-normal">
+              The next-generation AI-first, digital-first partner. Join our high-impact engineering pods in Bengaluru, India solving complex distributed challenges.
+            </p>
+
+            <div class="pt-1">
+              <a href="careers.html" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-xl hover:scale-105 transition-all">
+                <span>Explore Careers & Open Roles</span>
+                <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-slate-700/60 group bg-slate-900">
+              <img 
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" 
+                alt="Mindmaps Engineering Team Collaborating" 
+                class="w-full h-[300px] sm:h-[360px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= GET A QUOTE (NO WHATSAPP DISPLAY) ================= -->
+  <section id="quote" class="py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8">
+      
+      <div class="p-8 sm:p-12 rounded-3xl bg-white border border-slate-200 shadow-sm">
+        
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">
+            <span>Get In Touch</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Let's Build Together</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 font-normal">
+            Connect directly with our technology leaders in Bangalore for custom software development, AI solutions, cloud infrastructure, or enterprise consulting.
+          </p>
+        </div>
+
+        <form id="quoteForm" onsubmit="handleQuoteSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Your Full Name *</label>
+              <input 
+                type="text" 
+                id="qName" 
+                required 
+                placeholder="e.g. Rahul Sharma" 
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-mmtOrange text-xs"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Phone Number *</label>
+              <input 
+                type="tel" 
+                id="qPhone" 
+                required 
+                maxlength="15" 
+                placeholder="+91 98765 43210" 
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-mmtOrange text-xs"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Email Address *</label>
+              <input 
+                type="email" 
+                id="qEmail" 
+                required 
+                placeholder="name@company.com" 
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-mmtOrange text-xs"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Area of Engagement *</label>
+              <select 
+                id="qService" 
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-mmtOrange text-xs"
+              >
+                <option value="Agentic AI & LLMs">Autonomous Agentic AI & LLMs</option>
+                <option value="Sovereign Cloud & Infra">Sovereign Cloud & Microservices</option>
+                <option value="Connected IoT Telematics">Connected IoT & Fleet Telematics</option>
+                <option value="Enterprise Digital Product">Enterprise Web & Mobile Applications</option>
+                <option value="Computer Vision Diagnostics">Computer Vision & Edge AI</option>
+                <option value="DevSecOps & Cyber Defense">DevSecOps & Cyber Security</option>
+                <option value="General Architecture Consulting">General Architecture Consulting</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Project Overview & Business Requirements</label>
+            <textarea 
+              id="qMessage" 
+              rows="3" 
+              placeholder="Tell us about your timeline, technical requirements, and target outcomes..." 
+              class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-mmtOrange text-xs"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 text-center">
+            <button 
+              type="submit" 
+              class="px-8 py-3 rounded-full btn-mmt-orange text-xs uppercase tracking-wider font-extrabold shadow-md hover:shadow-lg transition-all"
+            >
+              <span>Let's Build Together</span>
+              <i class="fas fa-paper-plane ml-2"></i>
+            </button>
+          </div>
+        </form>
+
+        <div id="quoteSuccessAlert" class="hidden mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center text-emerald-800 text-xs">
+          <i class="fas fa-circle-check text-2xl text-emerald-600 mb-1"></i>
+          <h4 class="font-bold text-sm">Thank you! Your inquiry has been routed to our Bengaluru technical directors.</h4>
+          <p class="text-slate-600 mt-1">We will respond to your corporate email within 4 business hours.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= BENGALURU HEADQUARTERS & CONTACT INFO (NO WHATSAPP) ================= -->
+  <section id="contact" class="py-14 bg-white border-t border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 text-[#00A0E3] flex items-center justify-center text-lg mb-3">
+            <i class="fas fa-location-dot"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900 mb-1">Global Delivery Center</h4>
+          <p class="text-xs text-slate-600 leading-relaxed font-normal">
+            #231/16, G.R Building, 1st Floor, M.S.R Main Road, Gokula, Bengaluru, Karnataka 560054, India
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-orange-100 text-mmtOrange flex items-center justify-center text-lg mb-3">
+            <i class="fas fa-envelope-open-text"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900 mb-1">Business Communications</h4>
+          <p class="text-xs text-slate-600 leading-relaxed font-normal">
+            <a href="mailto:business@mindmapstechnologies.com" class="text-mmtOrange font-bold hover:underline">
+              business@mindmapstechnologies.com
+            </a>
+          </p>
+          <p class="text-xs text-slate-600 mt-1">
+            Global Corporate Delivery Pod
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg mb-3">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900 mb-1">Operating Hours & SLA</h4>
+          <p class="text-xs text-slate-600 leading-relaxed font-normal">
+            Development Center: Monday – Saturday : 9:00 AM – 6:00 PM IST
+          </p>
+          <p class="text-[11px] text-emerald-600 font-bold mt-1">
+            Mission-Critical Enterprise SLA: 24/7/365 Available
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= COGNIZANT STYLE ENTERPRISE FOOTER WITH "BACK TO TOP" BUTTON ================= -->
+  <footer class="bg-[#000033] text-slate-400 text-xs py-14 border-t border-slate-800">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      
+      <!-- Footer Columns (Cognizant Benchmark) -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
+        
+        <!-- Logo & Socials -->
+        <div class="md:col-span-1 space-y-4">
+          <img 
+            src="https://mindmapstechnologies.com/images/logo/mmt_logo.png" 
+            alt="Mindmaps Technologies" 
+            class="h-9 w-auto object-contain brightness-0 invert opacity-95"
+            onerror="this.onerror=null; this.src='https://mindmapstechnologies.com/images/favicon.ico';"
+          />
+          <p class="text-xs text-slate-400 leading-relaxed font-normal">
+            MindMaps Technologies Pvt. Ltd., operating since 2012 in Bangalore. Delivering mission-critical Agentic AI, sovereign cloud architectures, and real-time IoT telematics.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="https://www.linkedin.com" target="_blank" class="text-slate-400 hover:text-white transition-colors text-base"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://twitter.com" target="_blank" class="text-slate-400 hover:text-white transition-colors text-base"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://facebook.com/mindmapstechnologies/" target="_blank" class="text-slate-400 hover:text-white transition-colors text-base"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://instagram.com" target="_blank" class="text-slate-400 hover:text-white transition-colors text-base"><i class="fab fa-instagram"></i></a>
+            <a href="https://youtube.com" target="_blank" class="text-slate-400 hover:text-white transition-colors text-base"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: What we do -->
+        <div>
+          <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-3">What we do</h5>
+          <ul class="space-y-2 text-xs">
+            <li><a href="industries.html" class="hover:text-white transition-colors">Industries</a></li>
+            <li><a href="services.html" class="hover:text-white transition-colors">Services</a></li>
+            <li><a href="industries.html#case-studies" class="hover:text-white transition-colors">Insights & Case Studies</a></li>
+            <li><a href="services.html#cloud" class="hover:text-white transition-colors">Enterprise Cloud</a></li>
+            <li><a href="services.html#iot" class="hover:text-white transition-colors">Connected Telematics</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Who we are -->
+        <div>
+          <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-3">Who we are</h5>
+          <ul class="space-y-2 text-xs">
+            <li><a href="about.html" class="hover:text-white transition-colors">About Mindmaps</a></li>
+            <li><a href="contact.html" class="hover:text-white transition-colors">Locations (Bangalore)</a></li>
+            <li><a href="about.html#leadership" class="hover:text-white transition-colors">Leadership Team (75+ Yrs)</a></li>
+            <li><a href="about.html#vision" class="hover:text-white transition-colors">Vision & Core Values</a></li>
+            <li><a href="careers.html" class="hover:text-white transition-colors">Careers & Culture</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: AI & Innovation -->
+        <div>
+          <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-3">AI and innovation</h5>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#home" class="hover:text-white transition-colors">AI Builder</a></li>
+            <li><a href="services.html#ai" class="hover:text-white transition-colors">Autonomous AI Lab</a></li>
+            <li><a href="#thought-leadership" class="hover:text-white transition-colors">Agentic AI Insights</a></li>
+            <li><a href="#thought-leadership" class="hover:text-white transition-colors">SDLC White Papers</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 5: Resources -->
+        <div>
+          <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-3">Resources</h5>
+          <ul class="space-y-2 text-xs">
+            <li><a href="contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
+            <li><a href="careers.html" class="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="contact.html" class="hover:text-white transition-colors">Proposal Request</a></li>
+            <li><a href="contact.html" class="hover:text-white transition-colors">Let's Build Together</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Sub-Bar -->
+      <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-400">
+          <a href="#about" class="hover:text-white">Sitemap</a>
+          <span>•</span>
+          <a href="#about" class="hover:text-white">Terms</a>
+          <span>•</span>
+          <a href="#about" class="hover:text-white">Privacy Notice</a>
+          <span>•</span>
+          <a href="#about" class="hover:text-white">Cookie Notice</a>
+          <span>•</span>
+          <span>©2026 Mindmaps Technologies Pvt. Ltd. All rights reserved.</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FLOATING "BACK TO TOP" BUTTON (APPEARS ONLY WHEN USER SCROLLS DOWN) -->
+  <a 
+    href="#top" 
+    id="floatingBackToTop" 
+    class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-back-to-top text-xs font-bold shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4 cursor-pointer"
+    title="Back to top"
+  >
+    <span>Back to top</span>
+    <i class="fas fa-chevron-up text-[10px]"></i>
+  </a>
+
+  <!-- ================= MODALS ================= -->
+  <!-- Search Modal -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 p-5">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div class="flex items-center gap-2 text-slate-800 font-bold text-sm">
+          <i class="fas fa-search text-mmtOrange"></i>
+          <span>Search Mindmaps Solutions</span>
+        </div>
+        <button onclick="closeSearchModal()" class="text-slate-400 hover:text-slate-600">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="mt-4">
+        <input 
+          type="text" 
+          placeholder="Search AI, Cloud, IoT, Case Studies..." 
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#00A0E3] text-xs"
+        />
+      </div>
+      <div class="mt-3 max-h-48 overflow-y-auto space-y-1.5 text-xs text-slate-600">
+        <div class="p-2 rounded-lg hover:bg-slate-50 cursor-pointer" onclick="closeSearchModal(); location.hash='#capabilities'">
+          <span class="font-bold text-[#00A0E3]">Agentic AI:</span> Autonomous multi-agent pipelines & RAG
+        </div>
+        <div class="p-2 rounded-lg hover:bg-slate-50 cursor-pointer" onclick="closeSearchModal(); location.hash='#capabilities'">
+          <span class="font-bold text-mmtOrange">Connected IoT:</span> 25,000+ real-time vehicle telematics nodes
+        </div>
+        <div class="p-2 rounded-lg hover:bg-slate-50 cursor-pointer" onclick="closeSearchModal(); location.hash='#case-studies'">
+          <span class="font-bold text-emerald-600">Case Study:</span> Amma's Pastries omnichannel commerce (+185%)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div id="videoInsightModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="bg-slate-900 w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-slate-700">
+      <div class="p-4 bg-slate-950 flex items-center justify-between text-white">
+        <span class="text-xs font-bold text-[#00A0E3]">Video Insight: Agentic AI Systems</span>
+        <button onclick="closeVideoInsightModal()" class="text-slate-400 hover:text-white">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="aspect-video bg-black flex items-center justify-center text-slate-400 p-8 text-center">
+        <div>
+          <i class="fas fa-play-circle text-5xl text-[#00A0E3] mb-3"></i>
+          <p class="text-sm text-slate-200 font-bold">Mindmaps AI Architecture Overview (1080p HD)</p>
+          <p class="text-xs text-slate-500 mt-1">Presented by Mindmaps Bangalore Engineering Pod</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      document.getElementById('quoteSuccessAlert').classList.remove('hidden');
+      document.getElementById('quoteForm').reset();
+    }
+
+    // Toggle Multi-Column Region & Language Modal
+    function toggleRegionMenu() {
+      const modal = document.getElementById('regionMenuModal');
+      modal.classList.toggle('hidden');
+    }
+
+    function selectRegion(code, country) {
+      document.getElementById('currentRegionLabel').textContent = code;
+      document.getElementById('regionMenuModal').classList.add('hidden');
+    }
+
+    // Close region modal on outside click
+    window.addEventListener('click', function(e) {
+      const modal = document.getElementById('regionMenuModal');
+      const btn = document.getElementById('regionBtn');
+      if (modal && !modal.contains(e.target) && !btn.contains(e.target)) {
+        modal.classList.add('hidden');
+      }
+    });
+
+    // Show / Hide Floating "Back to top" button on scroll
+    const backToTopBtn = document.getElementById('floatingBackToTop');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        backToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      }
+    });
+
+    function openSearchModal() { document.getElementById('searchModal').classList.remove('hidden'); }
+    function closeSearchModal() { document.getElementById('searchModal').classList.add('hidden'); }
+    function openVideoInsightModal() { document.getElementById('videoInsightModal').classList.remove('hidden'); }
+    function closeVideoInsightModal() { document.getElementById('videoInsightModal').classList.add('hidden'); }
+  </script>
+
+</body>
+</html>
