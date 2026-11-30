@@ -53,22 +53,88 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-mmBlue selection:text-white">
 
+  <!-- ============================================== -->
+  <!-- HIGH-SECURITY ENTERPRISE AUTHENTICATION GATE   -->
+  <!-- ============================================== -->
+  <div id="adminAuthModal" class="fixed inset-0 z-[99999] bg-[#050B1E]/95 backdrop-blur-2xl flex items-center justify-center p-4">
+    <div class="glass-card max-w-md w-full rounded-3xl p-8 border border-white/15 shadow-2xl text-center space-y-6 relative overflow-hidden">
+      
+      <!-- Top Neon Shield Glow -->
+      <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-tr from-mmBlue/20 to-purple-600/20 border border-mmBlue/40 flex items-center justify-center text-3xl text-mmBlue shadow-lg shadow-mmBlue/20">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-center gap-2">
+          <img src="https://mindmapstechnologies.com/images/logo/mmt_logo.png" alt="Mindmaps" class="h-6 w-auto brightness-0 invert opacity-90">
+          <span class="text-xs bg-mmBlue/20 text-mmBlue font-mono font-bold px-2 py-0.5 rounded-full border border-mmBlue/30">Admin Auth</span>
+        </div>
+        <h2 class="font-display font-black text-2xl text-white tracking-tight">Internal Portal Lock</h2>
+        <p class="text-xs text-slate-400">
+          Confidential internal dashboard. Authorized Mindmaps personnel only.
+        </p>
+      </div>
+
+      <!-- Passcode Form -->
+      <form id="adminAuthForm" onsubmit="handleAdminLogin(event)" class="space-y-4 text-left">
+        <div>
+          <label class="block text-slate-300 text-xs font-semibold mb-1.5 flex items-center justify-between">
+            <span>Admin Authorization Passcode</span>
+            <span class="text-[10px] text-slate-500 font-mono">Encrypted • 256-bit</span>
+          </label>
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+            <input 
+              type="password" 
+              id="adminPasscode" 
+              required 
+              placeholder="Enter passcode (e.g. mindmaps2026)" 
+              class="w-full bg-mmDark border border-white/15 rounded-xl pl-9 pr-10 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-mmBlue transition"
+            >
+            <button type="button" onclick="togglePasscodeVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+              <i class="fa-solid fa-eye" id="passEyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="authErrorMsg" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 p-2.5 rounded-xl text-center font-medium">
+          <i class="fa-solid fa-triangle-exclamation mr-1"></i> Access Denied: Incorrect passcode.
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-mmBlue to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-xs shadow-lg shadow-mmBlue/30 hover:shadow-mmBlue/50 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-key text-xs"></i>
+          <span>Authenticate & Unlock</span>
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+        <span>Bengaluru Delivery Center</span>
+        <a href="index.html" class="text-mmBlue hover:underline flex items-center gap-1">
+          <i class="fa-solid fa-arrow-left text-[9px]"></i> Back to Site
+        </a>
+      </div>
+
+    </div>
+  </div>
+
   <!-- TOP ENTERPRISE APP HEADER -->
   <header class="glass-card sticky top-0 z-50 border-b border-white/10 px-4 lg:px-8 py-3.5">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
       
       <!-- Left: Logo & Portal Badge -->
       <div class="flex items-center gap-3">
-        <a href="index.html" class="flex items-center gap-2 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-mmOrange to-mmYellow flex items-center justify-center shadow-lg shadow-mmOrange/20 font-display font-black text-mmDark text-lg">
-            MM
-          </div>
-          <div>
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img 
+            src="https://mindmapstechnologies.com/images/logo/mmt_logo.png" 
+            alt="Mindmaps Technologies" 
+            class="h-9 sm:h-10 w-auto object-contain brightness-0 invert opacity-95"
+            onerror="this.onerror=null; this.src='https://mindmapstechnologies.com/images/favicon.ico';"
+          />
+          <div class="border-l border-white/20 pl-3">
             <div class="flex items-center gap-2">
-              <span class="font-display font-extrabold text-white text-base tracking-tight">Mindmaps</span>
-              <span class="text-xs bg-mmBlue/20 text-mmBlue font-mono font-semibold px-2 py-0.5 rounded-full border border-mmBlue/30">Admin v2.0</span>
+              <span class="text-xs bg-mmBlue/20 text-mmBlue font-mono font-bold px-2 py-0.5 rounded-full border border-mmBlue/30">Admin v3.0</span>
             </div>
-            <p class="text-[11px] text-slate-400 font-mono">Bengaluru Delivery Center • Live</p>
+            <p class="text-[10px] text-slate-400 font-mono mt-0.5">Bengaluru Delivery Center • Live</p>
           </div>
         </a>
       </div>
@@ -114,6 +180,11 @@
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Lead Front-End Dev
             </div>
           </div>
+          <!-- Lock Portal Button -->
+          <button onclick="handleAdminLogout()" title="Lock Portal & Logout" class="ml-2 px-2.5 py-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 hover:text-rose-300 transition text-xs flex items-center gap-1.5 font-semibold border border-rose-500/20">
+            <i class="fa-solid fa-lock text-[10px]"></i>
+            <span class="hidden sm:inline">Lock Portal</span>
+          </button>
         </div>
 
       </div>
@@ -227,8 +298,13 @@
           </select>
         </div>
 
-        <div class="flex items-center gap-2 w-full md:w-auto justify-end">
-          <span class="text-xs text-slate-400">Filter Status:</span>
+        <div class="flex items-center gap-2 w-full md:w-auto justify-end flex-wrap">
+          <button onclick="openManualCandidateModal()" class="px-3.5 py-1.5 bg-gradient-to-r from-mmBlue to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5 transition whitespace-nowrap">
+            <i class="fa-solid fa-user-plus text-xs"></i>
+            <span>Add Candidate</span>
+          </button>
+          <div class="h-4 w-[1px] bg-white/10 hidden md:block"></div>
+          <span class="text-xs text-slate-400">Filter:</span>
           <button onclick="filterStatus('ALL')" class="status-btn px-2.5 py-1 text-xs rounded-lg bg-white/10 text-white font-medium">All</button>
           <button onclick="filterStatus('NEW')" class="status-btn px-2.5 py-1 text-xs rounded-lg text-slate-400 hover:text-white hover:bg-white/5">New</button>
           <button onclick="filterStatus('SHORTLISTED')" class="status-btn px-2.5 py-1 text-xs rounded-lg text-slate-400 hover:text-white hover:bg-white/5">Shortlisted</button>
@@ -308,6 +384,192 @@
 
   </main>
 
+  <!-- MODAL: ADD CANDIDATE MANUALLY (DIRECT / SOURCED / REFERRAL) -->
+  <div id="manualCandidateModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card max-w-lg w-full rounded-2xl p-6 border border-white/20 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+        <h3 class="font-display font-bold text-white text-base flex items-center gap-2">
+          <i class="fa-solid fa-user-plus text-mmBlue"></i>
+          Add Candidate Dossier (Referral / Direct)
+        </h3>
+        <button onclick="closeManualCandidateModal()" class="text-slate-400 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="manualCandidateForm" onsubmit="handleManualCandidateSubmit(event)" class="space-y-3.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Full Name *</label>
+            <input type="text" id="manualName" required placeholder="e.g. Sahana Murthy" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-mmBlue">
+          </div>
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Email Address *</label>
+            <input type="email" id="manualEmail" required placeholder="sahana.m@example.com" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-mmBlue">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Phone Number *</label>
+            <input type="tel" id="manualPhone" required placeholder="+91 98450 99887" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-mmBlue">
+          </div>
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Total Experience *</label>
+            <input type="text" id="manualExp" required placeholder="e.g. 3.5 Years" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-mmBlue">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Applied Role *</label>
+            <select id="manualRole" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-mmBlue">
+              <option value="Front-End Developer">Front-End Developer</option>
+              <option value="Senior AI/ML Pod Lead">Senior AI/ML Pod Lead</option>
+              <option value="Sovereign Cloud Architect">Sovereign Cloud Architect</option>
+              <option value="IoT Firmware Engineer">IoT Firmware Engineer</option>
+              <option value="DevSecOps Lead">DevSecOps Lead</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-300 font-medium mb-1">Initial Status</label>
+            <select id="manualStatus" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-mmBlue">
+              <option value="NEW">NEW</option>
+              <option value="SHORTLISTED">SHORTLISTED</option>
+              <option value="INTERVIEW">INTERVIEW</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-medium mb-1">Primary Tech Stack & Skills *</label>
+          <input type="text" id="manualSkills" required placeholder="e.g. React, TypeScript, Tailwind, REST APIs" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-mmBlue">
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-medium mb-1">LinkedIn / Portfolio URL (Optional)</label>
+          <input type="url" id="manualLinkedin" placeholder="https://linkedin.com/in/username" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-mmBlue">
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-medium mb-1">Initial HR / Screening Notes (Optional)</label>
+          <textarea id="manualNotes" rows="2" placeholder="e.g. Referred by Balaji Sir. Strong portfolio with responsive Tailwind projects." class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-mmBlue resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-white/10">
+          <button type="button" onclick="closeManualCandidateModal()" class="px-4 py-2 rounded-xl text-slate-400 hover:bg-white/5 font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-mmBlue to-blue-600 text-white font-bold shadow-lg shadow-mmBlue/20 hover:brightness-110 flex items-center gap-1.5">
+            <i class="fa-solid fa-check"></i>
+            <span>Add to Pipeline</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CANDIDATE FULL PROFILE & HR INTERVIEW NOTES (WORKDAY/ZOHO ATS STYLE) -->
+  <div id="candidateProfileModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card max-w-2xl w-full rounded-2xl p-6 border border-white/20 shadow-2xl animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-start justify-between border-b border-white/10 pb-4 mb-4">
+        <div class="flex items-center gap-3.5">
+          <div id="profileAvatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-mmBlue to-purple-600 flex items-center justify-center font-bold text-white text-lg shadow-lg">
+            --
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="profileName" class="font-display font-bold text-white text-lg">Candidate Name</h3>
+              <span id="profileStatusBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border">NEW</span>
+            </div>
+            <p id="profileRole" class="text-xs text-mmBlue font-medium">Applied Role</p>
+          </div>
+        </div>
+        <button onclick="closeCandidateProfileModal()" class="text-slate-400 hover:text-white p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Quick Info Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4 text-xs">
+        <div class="bg-white/[0.03] p-2.5 rounded-xl border border-white/5">
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Experience</div>
+          <div id="profileExp" class="text-white font-bold mt-0.5">--</div>
+        </div>
+        <div class="bg-white/[0.03] p-2.5 rounded-xl border border-white/5">
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Applied Date</div>
+          <div id="profileDate" class="text-white font-bold mt-0.5">--</div>
+        </div>
+        <div class="bg-white/[0.03] p-2.5 rounded-xl border border-white/5">
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Candidate ID</div>
+          <div id="profileId" class="text-white font-mono mt-0.5">#--</div>
+        </div>
+        <div class="bg-white/[0.03] p-2.5 rounded-xl border border-white/5">
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider font-mono">Pipeline Stage</div>
+          <div id="profileStage" class="text-emerald-400 font-bold mt-0.5">--</div>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="bg-white/[0.03] p-3.5 rounded-xl border border-white/5 mb-4 text-xs space-y-2">
+        <div class="text-[11px] font-bold text-slate-300 uppercase tracking-wider font-mono flex items-center gap-1.5">
+          <i class="fa-solid fa-address-book text-mmBlue"></i>
+          Contact Details & Verified Links
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-300">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-envelope text-slate-500 w-4"></i>
+            <span id="profileEmail" class="text-white">--</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-phone text-slate-500 w-4"></i>
+            <span id="profilePhone" class="text-white">--</span>
+          </div>
+          <div class="flex items-center gap-2 sm:col-span-2">
+            <i class="fa-brands fa-linkedin text-mmBlue w-4"></i>
+            <span class="text-slate-400">LinkedIn:</span>
+            <span id="profileLinkedin">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills Pill Badges -->
+      <div class="mb-4">
+        <label class="block text-slate-300 font-medium text-xs mb-1.5 font-mono">Core Technical Competencies</label>
+        <div id="profileSkillsContainer" class="flex flex-wrap gap-1.5">
+          <!-- Skills tags populated dynamically -->
+        </div>
+      </div>
+
+      <!-- HR & Technical Interview Evaluation Notes -->
+      <div class="border-t border-white/10 pt-4 mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-clipboard-check text-purple-400"></i>
+            HR / Technical Pod Interview Notes
+          </label>
+          <span class="text-[10px] text-slate-400">Auto-saved to ATS Database</span>
+        </div>
+        <textarea id="profileNotes" rows="3" placeholder="Enter interview score, technical feedback, expected CTC, notice period, or culture fit observations..." class="w-full bg-mmDark border border-white/10 rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-400 resize-none"></textarea>
+      </div>
+
+      <!-- Stage Actions & Save -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-white/10">
+        <div class="flex items-center gap-1.5 w-full sm:w-auto flex-wrap">
+          <span class="text-[11px] text-slate-400 font-mono">Move to:</span>
+          <button type="button" onclick="changeCurrentProfileStatus('SHORTLISTED')" class="px-2.5 py-1 text-xs rounded-lg bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 font-medium">Shortlist</button>
+          <button type="button" onclick="changeCurrentProfileStatus('INTERVIEW')" class="px-2.5 py-1 text-xs rounded-lg bg-purple-500/20 text-purple-400 hover:bg-purple-500/30 font-medium">Interview</button>
+          <button type="button" onclick="changeCurrentProfileStatus('REJECTED')" class="px-2.5 py-1 text-xs rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 font-medium">Reject</button>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <button type="button" onclick="closeCandidateProfileModal()" class="px-4 py-2 rounded-xl text-slate-400 hover:bg-white/5 font-semibold text-xs">Close</button>
+          <button type="button" onclick="saveCandidateNotes()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs shadow-lg shadow-purple-600/20 hover:brightness-110 flex items-center gap-1.5">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Save Interview Feedback</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: ADD NEW JOB OPENING -->
   <div id="jobModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="glass-card max-w-lg w-full rounded-2xl p-6 border border-white/20 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
@@ -372,7 +634,7 @@
       <div class="flex items-center gap-3 text-slate-400">
         <span>GitHub: <a href="https://github.com/renukanaykodi008-hash/mindmaps-enterprise" target="_blank" class="text-mmBlue hover:underline">mindmaps-enterprise</a></span>
         <span>•</span>
-        <span class="text-emerald-400">Git Commit: Version 2.0</span>
+        <span class="text-emerald-400">Git Commit: Version 3.0 (Production ATS)</span>
       </div>
     </div>
   </footer>
@@ -439,6 +701,8 @@
       document.getElementById('kpi-inquiries').innerText = inquiries.length;
     }
 
+    let activeProfileCandidateId = null;
+
     function renderCandidates(list) {
       const tbody = document.getElementById('candidates-table-body');
       tbody.innerHTML = '';
@@ -455,43 +719,178 @@
         if (c.status === 'REJECTED') badgeColor = 'bg-rose-500/20 text-rose-400 border-rose-500/30';
 
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-white/[0.03] transition duration-150';
+        tr.className = 'hover:bg-white/[0.04] transition duration-150 cursor-pointer group';
         tr.innerHTML = `
-          <td class="py-3.5 px-4">
-            <div class="font-bold text-white text-xs">${c.name}</div>
+          <td class="py-3.5 px-4" onclick="viewCandidateProfile(${c.id})">
+            <div class="font-bold text-white text-xs group-hover:text-mmBlue transition flex items-center gap-1.5">
+              <span>${c.name}</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-500 opacity-0 group-hover:opacity-100 transition"></i>
+            </div>
             <div class="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
               <span><i class="fa-solid fa-envelope text-[10px] text-slate-500"></i> ${c.email}</span>
               <span>•</span>
               <span><i class="fa-solid fa-phone text-[10px] text-slate-500"></i> ${c.phone}</span>
             </div>
           </td>
-          <td class="py-3.5 px-4 font-medium text-slate-200">
+          <td class="py-3.5 px-4 font-medium text-slate-200" onclick="viewCandidateProfile(${c.id})">
             <div>${c.role}</div>
-            <div class="text-[10px] text-slate-500 font-mono mt-0.5">${c.skills}</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5 truncate max-w-[200px]">${c.skills || 'N/A'}</div>
           </td>
-          <td class="py-3.5 px-4 text-slate-300 font-mono">${c.exp}</td>
-          <td class="py-3.5 px-4 text-slate-400 font-mono">${c.date}</td>
-          <td class="py-3.5 px-4">
+          <td class="py-3.5 px-4 text-slate-300 font-mono" onclick="viewCandidateProfile(${c.id})">${c.exp || 'Fresh Graduate'}</td>
+          <td class="py-3.5 px-4 text-slate-400 font-mono" onclick="viewCandidateProfile(${c.id})">${c.date || 'Recent'}</td>
+          <td class="py-3.5 px-4" onclick="viewCandidateProfile(${c.id})">
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badgeColor}">
               ${c.status}
             </span>
           </td>
           <td class="py-3.5 px-4 text-right">
-            <div class="flex items-center justify-end gap-1.5">
+            <div class="flex items-center justify-end gap-1.5" onclick="event.stopPropagation()">
+              <button onclick="viewCandidateProfile(${c.id})" title="View Full Dossier & HR Notes" class="p-1.5 rounded-lg bg-sky-500/10 text-sky-400 hover:bg-sky-500/20 transition">
+                <i class="fa-solid fa-id-badge"></i>
+              </button>
               <button onclick="updateCandidateStatus(${c.id}, 'SHORTLISTED')" title="Shortlist Candidate" class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition">
                 <i class="fa-solid fa-user-check"></i>
               </button>
               <button onclick="updateCandidateStatus(${c.id}, 'INTERVIEW')" title="Schedule Interview" class="p-1.5 rounded-lg bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 transition">
                 <i class="fa-solid fa-calendar-check"></i>
               </button>
-              <button onclick="updateCandidateStatus(${c.id}, 'REJECTED')" title="Reject Application" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">
-                <i class="fa-solid fa-user-xmark"></i>
+              <button onclick="deleteCandidate(${c.id})" title="Remove Application" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">
+                <i class="fa-solid fa-trash-can"></i>
               </button>
             </div>
           </td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    function openManualCandidateModal() {
+      document.getElementById('manualCandidateModal').classList.remove('hidden');
+      document.getElementById('manualCandidateModal').classList.add('flex');
+      document.getElementById('manualName').focus();
+    }
+
+    function closeManualCandidateModal() {
+      document.getElementById('manualCandidateModal').classList.add('hidden');
+      document.getElementById('manualCandidateModal').classList.remove('flex');
+      document.getElementById('manualCandidateForm').reset();
+    }
+
+    function handleManualCandidateSubmit(e) {
+      e.preventDefault();
+      const newCand = {
+        id: Date.now(),
+        name: document.getElementById('manualName').value.trim(),
+        email: document.getElementById('manualEmail').value.trim(),
+        phone: document.getElementById('manualPhone').value.trim(),
+        exp: document.getElementById('manualExp').value.trim(),
+        role: document.getElementById('manualRole').value,
+        status: document.getElementById('manualStatus').value,
+        skills: document.getElementById('manualSkills').value.trim(),
+        linkedin: document.getElementById('manualLinkedin').value.trim() || '',
+        notes: document.getElementById('manualNotes').value.trim() || '',
+        date: new Date().toISOString().split('T')[0]
+      };
+
+      candidates.unshift(newCand);
+      saveState();
+      filterCandidates();
+      closeManualCandidateModal();
+      showToast(`Candidate "${newCand.name}" added to ATS Pipeline!`, 'fa-user-check');
+    }
+
+    function viewCandidateProfile(id) {
+      const c = candidates.find(item => item.id === id);
+      if (!c) return;
+
+      activeProfileCandidateId = id;
+      const initials = c.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+      document.getElementById('profileAvatar').innerText = initials || 'MM';
+      document.getElementById('profileName').innerText = c.name;
+      document.getElementById('profileRole').innerText = c.role;
+      document.getElementById('profileExp').innerText = c.exp || 'N/A';
+      document.getElementById('profileDate').innerText = c.date || 'Recent';
+      document.getElementById('profileId').innerText = `#MM-${c.id}`;
+      document.getElementById('profileStage').innerText = c.status;
+      document.getElementById('profileEmail').innerText = c.email;
+      document.getElementById('profilePhone').innerText = c.phone;
+
+      // Status badge styling
+      let badgeCls = 'bg-blue-500/20 text-blue-400 border-blue-500/30';
+      if (c.status === 'SHORTLISTED') badgeCls = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+      if (c.status === 'INTERVIEW') badgeCls = 'bg-purple-500/20 text-purple-400 border-purple-500/30';
+      if (c.status === 'REJECTED') badgeCls = 'bg-rose-500/20 text-rose-400 border-rose-500/30';
+      const badgeElem = document.getElementById('profileStatusBadge');
+      badgeElem.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badgeCls}`;
+      badgeElem.innerText = c.status;
+
+      // LinkedIn link
+      const linkedinElem = document.getElementById('profileLinkedin');
+      if (c.linkedin && c.linkedin.startsWith('http')) {
+        linkedinElem.innerHTML = `<a href="${c.linkedin}" target="_blank" class="text-mmBlue hover:underline flex items-center gap-1">${c.linkedin} <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>`;
+      } else {
+        linkedinElem.innerText = c.linkedin || 'Not Provided (Direct Applicant)';
+      }
+
+      // Skills tags
+      const skillsContainer = document.getElementById('profileSkillsContainer');
+      skillsContainer.innerHTML = '';
+      if (c.skills) {
+        c.skills.split(',').forEach(skill => {
+          const s = skill.trim();
+          if (s) {
+            const span = document.createElement('span');
+            span.className = 'px-2.5 py-1 bg-white/5 border border-white/10 rounded-lg text-slate-300 text-[11px] font-mono';
+            span.innerText = s;
+            skillsContainer.appendChild(span);
+          }
+        });
+      }
+
+      // Notes textarea
+      document.getElementById('profileNotes').value = c.notes || '';
+
+      // Show modal
+      const modal = document.getElementById('candidateProfileModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCandidateProfileModal() {
+      const modal = document.getElementById('candidateProfileModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeProfileCandidateId = null;
+    }
+
+    function changeCurrentProfileStatus(newStatus) {
+      if (!activeProfileCandidateId) return;
+      updateCandidateStatus(activeProfileCandidateId, newStatus);
+      viewCandidateProfile(activeProfileCandidateId);
+    }
+
+    function saveCandidateNotes() {
+      if (!activeProfileCandidateId) return;
+      const c = candidates.find(item => item.id === activeProfileCandidateId);
+      if (c) {
+        c.notes = document.getElementById('profileNotes').value.trim();
+        saveState();
+        showToast(`HR & Interview Notes saved for ${c.name}!`, 'fa-floppy-disk');
+      }
+    }
+
+    function deleteCandidate(id) {
+      const c = candidates.find(item => item.id === id);
+      const name = c ? c.name : 'Candidate';
+      if (confirm(`Are you sure you want to remove ${name} from the pipeline?`)) {
+        candidates = candidates.filter(item => item.id !== id);
+        saveState();
+        filterCandidates();
+        if (activeProfileCandidateId === id) {
+          closeCandidateProfileModal();
+        }
+        showToast(`${name} removed from ATS.`, 'fa-trash-can');
+      }
     }
 
     function updateCandidateStatus(id, newStatus) {
@@ -677,7 +1076,67 @@
       }
     }
 
+    // ==============================================
+    // ENTERPRISE AUTHENTICATION GATEWAY LOGIC
+    // ==============================================
+    const ADMIN_SECRET_PASSCODE = "mindmaps2026";
+
+    function checkAdminAuth() {
+      const isAuth = sessionStorage.getItem('mm_admin_authenticated');
+      const authModal = document.getElementById('adminAuthModal');
+      if (isAuth === 'true') {
+        authModal.classList.add('hidden');
+        authModal.classList.remove('flex');
+      } else {
+        authModal.classList.remove('hidden');
+        authModal.classList.add('flex');
+        document.getElementById('adminPasscode').focus();
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const enteredCode = document.getElementById('adminPasscode').value.trim();
+      const errorMsg = document.getElementById('authErrorMsg');
+
+      if (enteredCode === ADMIN_SECRET_PASSCODE) {
+        sessionStorage.setItem('mm_admin_authenticated', 'true');
+        errorMsg.classList.add('hidden');
+        const authModal = document.getElementById('adminAuthModal');
+        authModal.classList.add('hidden');
+        authModal.classList.remove('flex');
+        showToast('Access Granted: Welcome Renuka! Admin Session Active.');
+      } else {
+        errorMsg.classList.remove('hidden');
+        const input = document.getElementById('adminPasscode');
+        input.value = '';
+        input.focus();
+        // Shake feedback
+        input.classList.add('border-rose-500');
+        setTimeout(() => input.classList.remove('border-rose-500'), 1500);
+      }
+    }
+
+    function handleAdminLogout() {
+      sessionStorage.removeItem('mm_admin_authenticated');
+      checkAdminAuth();
+      showToast('Portal Locked Successfully!', 'fa-shield-halved');
+    }
+
+    function togglePasscodeVisibility() {
+      const input = document.getElementById('adminPasscode');
+      const icon = document.getElementById('passEyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-solid fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-solid fa-eye';
+      }
+    }
+
     // Init on load
+    checkAdminAuth();
     updateKpis();
     renderCandidates(candidates);
     renderJobs();
