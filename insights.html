@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights, Whitepapers, News & Events | Mindmaps Technologies</title>
+  <meta name="description" content="Mindmaps Technologies Thought Leadership - Agentic AI research, Sovereign Cloud architecture briefs, corporate news, and Bengaluru tech events.">
+  <link rel="icon" href="https://mindmapstechnologies.com/images/favicon.ico">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mmtYellow: '#F8B604',
+            mmtOrange: '#EF7F1A',
+            mmtBlue: '#00A0E3',
+            mmtNavy: '#000033',
+            mmtDark: '#0A1128',
+            mmtSlate: '#1E293B',
+            cogBlue: '#000048',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .btn-mmt-orange { background: linear-gradient(135deg, #EF7F1A 0%, #E24A24 100%); color: #FFFFFF; transition: all 0.25s ease; }
+    .btn-mmt-orange:hover { background: linear-gradient(135deg, #E24A24 0%, #C83815 100%); transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(239, 127, 26, 0.45); }
+    .btn-back-to-top { background-color: #000033; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.25s ease; }
+    .btn-back-to-top:hover { background-color: #00A0E3; border-color: #00A0E3; transform: translateY(-2px); }
+  </style>
+</head>
+<body id="top" class="bg-white text-slate-800 antialiased selection:bg-[#00E5FF] selection:text-slate-900">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-white border-b border-slate-100 text-[11px] font-medium text-slate-600 py-1.5 px-4 sm:px-8">
+    <div class="max-w-[1536px] mx-auto flex justify-between items-center">
+      <a href="mailto:business@mindmapstechnologies.com" class="flex items-center gap-1.5 hover:text-[#00A0E3]">
+        <i class="fas fa-envelope text-mmtOrange"></i><span>business@mindmapstechnologies.com</span>
+      </a>
+      <div class="flex items-center gap-5">
+        <a href="careers.html" class="hover:text-[#00A0E3] hidden sm:inline">Careers</a>
+        <a href="#news" class="text-[#00A0E3] font-bold hidden sm:inline">News</a>
+        <a href="#events" class="hover:text-[#00A0E3] hidden md:inline">Events</a>
+        <a href="we-celebrate.html" class="hover:text-[#00A0E3] hidden lg:inline">We Celebrate</a>
+        <span class="font-bold text-slate-700"><i class="fas fa-globe text-slate-500 mr-1"></i>IN-EN</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
+      <a href="index.html"><img src="https://mindmapstechnologies.com/images/logo/mmt_logo.png" alt="Mindmaps Technologies" class="h-11 sm:h-12 w-auto object-contain" onerror="this.onerror=null; this.src='https://mindmapstechnologies.com/images/favicon.ico';"/></a>
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-bold text-slate-800">
+        <a href="industries.html" class="hover:text-[#00A0E3]">Industries</a>
+        <a href="services.html" class="hover:text-[#00A0E3]">Services</a>
+        <a href="solutions.html" class="hover:text-[#00A0E3]">Solutions & Tech</a>
+        <a href="success-speaks.html" class="hover:text-[#00A0E3]">Success Speaks</a>
+        <a href="insights.html" class="text-[#00A0E3]">Insights</a>
+        <a href="we-celebrate.html" class="hover:text-[#00A0E3]">We Celebrate</a>
+        <a href="about.html" class="hover:text-[#00A0E3]">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="contact.html" class="px-5 py-2 rounded-full btn-mmt-orange font-bold text-xs uppercase tracking-wider shadow-sm">Let's Talk</a>
+        <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="lg:hidden p-2 text-slate-700"><i class="fas fa-bars text-lg"></i></button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-2 text-xs font-bold text-slate-800">
+      <a href="index.html" class="block py-1.5">Home</a>
+      <a href="industries.html" class="block py-1.5">Industries</a>
+      <a href="services.html" class="block py-1.5">Services</a>
+      <a href="solutions.html" class="block py-1.5">Solutions & Tech</a>
+      <a href="success-speaks.html" class="block py-1.5">Success Speaks</a>
+      <a href="insights.html" class="block py-1.5 text-[#00A0E3]">Insights</a>
+      <a href="we-celebrate.html" class="block py-1.5">We Celebrate</a>
+      <a href="about.html" class="block py-1.5">About</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative py-20 lg:py-28 bg-slate-900 text-white overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=2000&q=80" alt="Mindmaps Insights" class="w-full h-full object-cover opacity-20"/>
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-transparent"></div>
+    </div>
+    <div class="relative z-10 max-w-[1536px] mx-auto px-4 sm:px-8">
+      <div class="max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#00E5FF] text-xs font-bold uppercase tracking-wider">
+          <i class="fas fa-newspaper"></i>
+          <span>Thought Leadership & Newsroom</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight">
+          Enterprise Research, <span class="text-[#00E5FF]">Whitepapers & Events</span>
+        </h1>
+        <p class="text-base sm:text-xl text-slate-200 font-normal leading-relaxed">
+          Architectural perspectives from our Bengaluru engineering pods on deterministic Agentic AI, Zero-Trust Sovereign Cloud, and Industrial Edge Telematics.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHITEPAPERS & RESEARCH -->
+  <section id="whitepapers" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-black uppercase tracking-widest text-mmtOrange">Research Briefs</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2">Featured Architecture Briefs</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-[#00A0E3] text-[10px] font-bold uppercase">Whitepaper • 14 Min Read</span>
+            <h3 class="text-xl font-bold text-slate-900">Deterministic Guardrails for Autonomous Enterprise AI Agents</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              How regulated BFSI and Healthcare enterprises prevent LLM hallucinations using policy-as-code validators, hybrid vector RAG, and audit-trailed execution graphs.
+            </p>
+          </div>
+          <button onclick="openBrief('Deterministic Guardrails for AI Agents', 'Our Bengaluru AI Lab enforces strict JSON schema contracts, semantic citation verification against private vector stores, and human-in-the-loop escalation thresholds before any enterprise database mutation executes.')" class="text-left text-xs font-bold text-[#00A0E3] hover:underline cursor-pointer">Read Executive Summary →</button>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-mmtOrange text-[10px] font-bold uppercase">Cloud Brief • 10 Min Read</span>
+            <h3 class="text-xl font-bold text-slate-900">Zero-Downtime Sovereign Cloud Modernization Playbook</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Migrating monolithic ERP & patient databases to multi-region Kubernetes clusters while preserving Indian data residency and 99.98% uptime SLAs.
+            </p>
+          </div>
+          <button onclick="openBrief('Zero-Downtime Sovereign Cloud Playbook', 'Using strangler-fig API gateways, automated Terraform infrastructure-as-code, and blue-green traffic shifting, Mindmaps migrates high-throughput enterprise workloads with zero operational outage.')" class="text-left text-xs font-bold text-mmtOrange hover:underline cursor-pointer">Read Executive Summary →</button>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase">IoT Paper • 12 Min Read</span>
+            <h3 class="text-xl font-bold text-slate-900">Scaling MQTT Telematics to 25,000+ Concurrent Fleet Nodes</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Designing partitioned Kafka ingestion pipelines, edge buffering for low-connectivity highways, and real-time anomaly alerts at sub-second latency.
+            </p>
+          </div>
+          <button onclick="openBrief('Scaling MQTT Telematics to 25,000+ Nodes', 'Edge firmware stores telemetry locally during cellular blackouts and flushes compressed binary batches via TLS-encrypted MQTT brokers into partitioned TimescaleDB clusters.')" class="text-left text-xs font-bold text-emerald-600 hover:underline cursor-pointer">Read Executive Summary →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORPORATE NEWS & PRESS -->
+  <section id="news" class="py-20 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-black uppercase tracking-widest text-[#00A0E3]">Latest Announcements</span>
+        <h2 class="text-3xl font-black text-slate-900 mt-1">Mindmaps Newsroom</h2>
+      </div>
+      <div class="space-y-4">
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-mono text-slate-400">November 2026 • Bengaluru, India</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">Mindmaps Launches Dedicated Agentic AI & Sovereign Cloud Delivery Pods</h3>
+            <p class="text-xs text-slate-600 mt-1">Expanding our Mathikere Delivery Center capabilities to accelerate enterprise LLM orchestration and cloud-native transformations.</p>
+          </div>
+          <a href="services.html#ai" class="px-4 py-2 rounded-full border border-slate-300 text-xs font-bold hover:border-[#00A0E3] hover:text-[#00A0E3] whitespace-nowrap text-center">Explore AI Pods</a>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-mono text-slate-400">August 2026 • Fleet Telematics</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">Connected Telematics Network Surpasses 25,000+ Active Vehicle Nodes</h3>
+            <p class="text-xs text-slate-600 mt-1">Achieved 99.98% streaming uptime across logistics and industrial fleet partners in India and MENA.</p>
+          </div>
+          <a href="success-speaks.html" class="px-4 py-2 rounded-full border border-slate-300 text-xs font-bold hover:border-[#00A0E3] hover:text-[#00A0E3] whitespace-nowrap text-center">View Case Study</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS -->
+  <section id="events" class="py-20 bg-white">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-black uppercase tracking-widest text-mmtOrange">Upcoming Tech Briefings</span>
+        <h2 class="text-3xl font-black text-slate-900 mt-1">Events & Executive Roundtables</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-7 rounded-3xl bg-[#000033] text-white space-y-3">
+          <div class="text-xs font-mono text-[#00E5FF]">DEC 18, 2026 • BENGALURU & VIRTUAL</div>
+          <h3 class="text-xl font-bold">Executive Briefing: Enterprise Agentic AI ROI in 2027</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Interactive architecture walkthrough with our Senior Directors on moving GenAI pilots safely into auditable production.</p>
+          <a href="contact.html" class="inline-block pt-2 text-xs font-bold text-mmtYellow hover:underline">Request Invitation →</a>
+        </div>
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="text-xs font-mono text-mmtOrange">JAN 22, 2027 • MATHIKERE TECH HUB</div>
+          <h3 class="text-xl font-bold text-slate-900">Industry 4.0 Edge Vision & Telematics Demo Day</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Live hardware-in-the-loop showcase demonstrating 60 FPS defect inspection and real-time fleet telemetry dashboards.</p>
+          <a href="contact.html" class="inline-block pt-2 text-xs font-bold text-[#00A0E3] hover:underline">Reserve Seat →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIEF MODAL -->
+  <div id="briefModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white max-w-lg w-full rounded-3xl p-7 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex justify-between items-start">
+        <h3 id="briefTitle" class="text-lg font-black text-slate-900"></h3>
+        <button onclick="document.getElementById('briefModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-800"><i class="fas fa-times"></i></button>
+      </div>
+      <p id="briefBody" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <div class="pt-3 border-t border-slate-100 flex justify-end gap-3">
+        <a href="contact.html" class="px-5 py-2 rounded-full btn-mmt-orange text-xs font-bold">Discuss With Architect</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#000033] text-slate-400 text-xs py-14 border-t border-slate-800">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
+        <div class="md:col-span-1 space-y-4">
+          <img src="https://mindmapstechnologies.com/images/logo/mmt_logo.png" alt="Mindmaps Technologies" class="h-9 w-auto object-contain brightness-0 invert opacity-95"/>
+          <p class="text-xs text-slate-400">MindMaps Technologies Pvt. Ltd., operating since 2012 in Bangalore.</p>
+        </div>
+        <div><h5 class="text-white font-bold text-xs uppercase mb-3">What we do</h5><ul class="space-y-2"><li><a href="industries.html" class="hover:text-white">Industries</a></li><li><a href="services.html" class="hover:text-white">Services</a></li><li><a href="solutions.html" class="hover:text-white">Solutions & Tech</a></li><li><a href="success-speaks.html" class="hover:text-white">Success Speaks</a></li></ul></div>
+        <div><h5 class="text-white font-bold text-xs uppercase mb-3">Who we are</h5><ul class="space-y-2"><li><a href="about.html" class="hover:text-white">About Mindmaps</a></li><li><a href="we-celebrate.html" class="hover:text-white">We Celebrate</a></li><li><a href="insights.html" class="text-white font-bold">Insights & News</a></li><li><a href="careers.html" class="hover:text-white">Careers</a></li></ul></div>
+        <div><h5 class="text-white font-bold text-xs uppercase mb-3">Legal</h5><ul class="space-y-2"><li><a href="privacy-policy.html" class="hover:text-white">Privacy Notice</a></li><li><a href="terms-of-service.html" class="hover:text-white">Terms of Service</a></li><li><a href="cookie-policy.html" class="hover:text-white">Cookie Policy</a></li></ul></div>
+        <div><h5 class="text-white font-bold text-xs uppercase mb-3">Contact</h5><p>#231/16, G.R Building, Mathikere, Bengaluru - 560054</p><a href="contact.html" class="inline-block mt-2 text-mmtOrange font-bold hover:underline">Let's Talk →</a></div>
+      </div>
+      <div class="pt-8 border-t border-slate-800 text-[11px] flex flex-col sm:flex-row justify-between gap-4">
+        <span>©2026 Mindmaps Technologies Pvt. Ltd. All rights reserved.</span>
+        <div class="flex gap-4"><a href="privacy-policy.html" class="hover:text-white">Privacy Notice</a><span>•</span><a href="terms-of-service.html" class="hover:text-white">Terms</a><span>•</span><a href="cookie-policy.html" class="hover:text-white">Cookie Policy</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#top" id="floatingBackToTop" class="fixed bottom-[104px] right-7 z-40 inline-flex items-center gap-2 px-4 py-2 rounded-full btn-back-to-top text-xs font-bold shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+    <span>Back to top</span><i class="fas fa-chevron-up text-[10px]"></i>
+  </a>
+  <script>
+    function openBrief(title, body) {
+      document.getElementById('briefTitle').innerText = title;
+      document.getElementById('briefBody').innerText = body;
+      document.getElementById('briefModal').classList.remove('hidden');
+    }
+    const b = document.getElementById('floatingBackToTop');
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 300;
+      b.classList.toggle('opacity-0', !show); b.classList.toggle('pointer-events-none', !show); b.classList.toggle('translate-y-4', !show);
+      b.classList.toggle('opacity-100', show); b.classList.toggle('pointer-events-auto', show); b.classList.toggle('translate-y-0', show);
+    });
+  </script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

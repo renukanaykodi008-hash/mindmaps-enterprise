@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solutions & Technology Matrix | Mindmaps Technologies</title>
+  <meta name="description" content="Explore Mindmaps Technologies full-stack capabilities, enterprise architecture stack, and agile pod delivery models.">
+  <link rel="icon" href="https://mindmapstechnologies.com/images/favicon.ico">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { mmtYellow: '#F8B604', mmtOrange: '#EF7F1A', mmtBlue: '#00A0E3', mmtNavy: '#000033', mmtDark: '#0A1128' },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Plus Jakarta Sans', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .btn-mmt-orange { background: linear-gradient(135deg, #EF7F1A 0%, #E24A24 100%); color: #FFFFFF; transition: all 0.25s ease; }
+    .btn-mmt-orange:hover { background: linear-gradient(135deg, #E24A24 0%, #C83815 100%); transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(239, 127, 26, 0.45); }
+    .btn-back-to-top { background-color: #000033; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.25s ease; }
+    .btn-back-to-top:hover { background-color: #00A0E3; border-color: #00A0E3; transform: translateY(-2px); }
+  </style>
+</head>
+<body id="top" class="bg-white text-slate-800 antialiased selection:bg-[#00E5FF] selection:text-slate-900">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-white border-b border-slate-100 text-[11px] font-medium text-slate-600 py-1.5 px-4 sm:px-8">
+    <div class="max-w-[1536px] mx-auto flex justify-between items-center">
+      <a href="mailto:business@mindmapstechnologies.com" class="flex items-center gap-1.5 hover:text-[#00A0E3]"><i class="fas fa-envelope text-mmtOrange"></i><span>business@mindmapstechnologies.com</span></a>
+      <div class="flex items-center gap-5">
+        <a href="careers.html" class="hover:text-[#00A0E3] hidden sm:inline">Careers</a>
+        <a href="insights.html#news" class="hover:text-[#00A0E3] hidden sm:inline">News</a>
+        <a href="insights.html#events" class="hover:text-[#00A0E3] hidden md:inline">Events</a>
+        <a href="we-celebrate.html" class="hover:text-[#00A0E3] hidden lg:inline">We Celebrate</a>
+        <span class="font-bold text-slate-700"><i class="fas fa-globe text-slate-500 mr-1"></i>IN-EN</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8 py-3 flex items-center justify-between">
+      <a href="index.html"><img src="https://mindmapstechnologies.com/images/logo/mmt_logo.png" alt="Mindmaps Technologies" class="h-11 sm:h-12 w-auto object-contain" onerror="this.onerror=null; this.src='https://mindmapstechnologies.com/images/favicon.ico';"/></a>
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-bold text-slate-800">
+        <a href="industries.html" class="hover:text-[#00A0E3]">Industries</a>
+        <a href="services.html" class="hover:text-[#00A0E3]">Services</a>
+        <a href="solutions.html" class="text-[#00A0E3]">Solutions & Tech</a>
+        <a href="success-speaks.html" class="hover:text-[#00A0E3]">Success Speaks</a>
+        <a href="insights.html" class="hover:text-[#00A0E3]">Insights</a>
+        <a href="we-celebrate.html" class="hover:text-[#00A0E3]">We Celebrate</a>
+        <a href="about.html" class="hover:text-[#00A0E3]">About</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="contact.html" class="px-5 py-2 rounded-full btn-mmt-orange font-bold text-xs uppercase tracking-wider shadow-sm">Let's Talk</a>
+        <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="lg:hidden p-2 text-slate-700"><i class="fas fa-bars text-lg"></i></button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-2 text-xs font-bold text-slate-800">
+      <a href="index.html" class="block py-1.5">Home</a>
+      <a href="industries.html" class="block py-1.5">Industries</a>
+      <a href="services.html" class="block py-1.5">Services</a>
+      <a href="solutions.html" class="block py-1.5 text-[#00A0E3]">Solutions & Tech</a>
+      <a href="success-speaks.html" class="block py-1.5">Success Speaks</a>
+      <a href="insights.html" class="block py-1.5">Insights</a>
+      <a href="we-celebrate.html" class="block py-1.5">We Celebrate</a>
+      <a href="about.html" class="block py-1.5">About</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative py-20 lg:py-28 bg-slate-900 text-white overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=80" alt="Mindmaps Tech Stack" class="w-full h-full object-cover opacity-20"/>
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-transparent"></div>
+    </div>
+    <div class="relative z-10 max-w-[1536px] mx-auto px-4 sm:px-8">
+      <div class="max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#00E5FF] text-xs font-bold uppercase tracking-wider">
+          <i class="fas fa-layer-group"></i><span>Architecture & Engineering DNA</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight">
+          Enterprise Technology <span class="text-[#00E5FF]">Stack & Delivery Models</span>
+        </h1>
+        <p class="text-base sm:text-xl text-slate-200 font-normal leading-relaxed">
+          From resilient cloud-native microservices and .NET/Java cores to modern React interfaces, Agentic AI pipelines, and AR/VR experiences.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY STACK MATRIX -->
+  <section class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-black uppercase tracking-widest text-mmtOrange">Production-Hardened Tooling</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2">Our Enterprise Technology Matrix</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-sky-100 text-[#00A0E3] flex items-center justify-center text-lg"><i class="fas fa-brain"></i></div>
+            <h3 class="font-bold text-slate-900 text-lg">AI, ML & Computer Vision</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-3 py-1 bg-white border rounded-lg">Python</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">PyTorch</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">LangGraph / LangChain</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">OpenAI / Gemini APIs</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">YOLOv8 / TensorRT</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">pgvector / Pinecone</span>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-orange-100 text-mmtOrange flex items-center justify-center text-lg"><i class="fas fa-cloud"></i></div>
+            <h3 class="font-bold text-slate-900 text-lg">Cloud & DevSecOps</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-3 py-1 bg-white border rounded-lg">AWS / Azure / GCP</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Kubernetes / EKS</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Docker</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Terraform IaC</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">GitHub Actions</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">HashiCorp Vault</span>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg"><i class="fas fa-code"></i></div>
+            <h3 class="font-bold text-slate-900 text-lg">Backend & Databases</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-3 py-1 bg-white border rounded-lg">.NET Core / C#</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Java / Spring Boot</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Node.js / Express</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">PostgreSQL / Supabase</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">MongoDB</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Redis / Kafka</span>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-lg"><i class="fas fa-laptop-code"></i></div>
+            <h3 class="font-bold text-slate-900 text-lg">Web & Digital Experience</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-3 py-1 bg-white border rounded-lg">React / Next.js</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Angular</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">TypeScript</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">TailwindCSS</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">HTML5 / Modern JS</span>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg"><i class="fas fa-mobile-screen-button"></i></div>
+            <h3 class="font-bold text-slate-900 text-lg">Mobile, AR/VR & E-Commerce</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-3 py-1 bg-white border rounded-lg">Flutter</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">React Native</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">iOS Swift / Android Kotlin</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Unity / ARCore</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Custom Commerce Engines</span>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-lg"><i class="fas fa-microchip"></i></div>
+            <h3 class="font-bold text-slate-900 text-lg">Connected IoT & QA Automation</h3>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono">
+            <span class="px-3 py-1 bg-white border rounded-lg">MQTT / CoAP</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Embedded C++ / FreeRTOS</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Selenium / Playwright</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">TimescaleDB</span>
+            <span class="px-3 py-1 bg-white border rounded-lg">Grafana / Prometheus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGAGEMENT & DELIVERY MODELS -->
+  <section class="py-20 bg-slate-50">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-xs font-black uppercase tracking-widest text-[#00A0E3]">How We Partner</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-2">Enterprise Engagement Models</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
+          <span class="text-xs font-bold text-[#00A0E3] uppercase">Model 01</span>
+          <h3 class="text-xl font-bold text-slate-900">Dedicated Engineering Pods</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Cross-functional squads (Architect, Backend, Front-End, QA, DevOps) embedded seamlessly into your sprint cadence with transparent Git & Jira velocity.</p>
+          <ul class="space-y-1.5 text-xs text-slate-700 pt-2">
+            <li><i class="fas fa-check text-emerald-500 mr-2"></i>2-Week Rapid Onboarding</li>
+            <li><i class="fas fa-check text-emerald-500 mr-2"></i>IP 100% Owned by Client</li>
+          </ul>
+        </div>
+        <div class="p-8 rounded-3xl bg-[#000033] text-white border border-slate-800 shadow-xl space-y-4">
+          <span class="text-xs font-bold text-[#00E5FF] uppercase">Model 02 • Popular</span>
+          <h3 class="text-xl font-bold">Turnkey Fixed-Scope Delivery</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">End-to-end architecture design, UI/UX prototyping, full-stack development, QA certification, and cloud launch with fixed milestones and budget predictability.</p>
+          <ul class="space-y-1.5 text-xs text-slate-200 pt-2">
+            <li><i class="fas fa-check text-[#00E5FF] mr-2"></i>Milestone-Linked Governance</li>
+            <li><i class="fas fa-check text-[#00E5FF] mr-2"></i>Post-Launch Hypercare Included</li>
+          </ul>
+        </div>
+        <div class="p-8 rounded-3xl bg-white border border-slate-200 shadow-sm space-y-4">
+          <span class="text-xs font-bold text-mmtOrange uppercase">Model 03</span>
+          <h3 class="text-xl font-bold text-slate-900">24/7 Managed SRE & Modernization</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Continuous monitoring, security patching, automated backups, and incremental legacy-to-cloud modernization backed by 99.98% uptime SLAs.</p>
+          <ul class="space-y-1.5 text-xs text-slate-700 pt-2">
+            <li><i class="fas fa-check text-emerald-500 mr-2"></i>24/7/365 Incident Response</li>
+            <li><i class="fas fa-check text-emerald-500 mr-2"></i>Cloud Cost FinOps Audits</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#000033] text-slate-400 text-xs py-14 border-t border-slate-800">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div>©2026 Mindmaps Technologies Pvt. Ltd. • Bengaluru, India</div>
+      <div class="flex gap-4"><a href="privacy-policy.html" class="hover:text-white">Privacy Notice</a><span>•</span><a href="terms-of-service.html" class="hover:text-white">Terms</a><span>•</span><a href="cookie-policy.html" class="hover:text-white">Cookie Policy</a></div>
+    </div>
+  </footer>
+
+  <a href="#top" id="floatingBackToTop" class="fixed bottom-[104px] right-7 z-40 inline-flex items-center gap-2 px-4 py-2 rounded-full btn-back-to-top text-xs font-bold shadow-2xl transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+    <span>Back to top</span><i class="fas fa-chevron-up text-[10px]"></i>
+  </a>
+  <script>
+    const b = document.getElementById('floatingBackToTop');
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 300;
+      b.classList.toggle('opacity-0', !show); b.classList.toggle('pointer-events-none', !show); b.classList.toggle('translate-y-4', !show);
+      b.classList.toggle('opacity-100', show); b.classList.toggle('pointer-events-auto', show); b.classList.toggle('translate-y-0', show);
+    });
+  </script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

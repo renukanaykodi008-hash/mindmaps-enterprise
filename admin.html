@@ -132,7 +132,7 @@
           />
           <div class="border-l border-white/20 pl-3">
             <div class="flex items-center gap-2">
-              <span class="text-xs bg-mmBlue/20 text-mmBlue font-mono font-bold px-2 py-0.5 rounded-full border border-mmBlue/30">Admin v3.0</span>
+              <span class="text-xs bg-mmBlue/20 text-mmBlue font-mono font-bold px-2 py-0.5 rounded-full border border-mmBlue/30">Admin v4.0</span>
             </div>
             <p class="text-[10px] text-slate-400 font-mono mt-0.5">Bengaluru Delivery Center • Live</p>
           </div>
@@ -159,14 +159,18 @@
       </div>
 
       <!-- Right: User Profile & Quick Site Link -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <button onclick="openDbConfigModal()" id="dbStatusBtn" title="Configure Live Cloud PostgreSQL Database" class="inline-flex items-center gap-1.5 text-xs text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 px-3 py-2 rounded-lg border border-amber-500/30 transition cursor-pointer">
+          <i class="fa-solid fa-database text-[11px]"></i>
+          <span id="dbStatusLabel" class="font-semibold">Cloud DB Setup</span>
+        </button>
         <a href="index.html" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-mmBlue bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg border border-white/10 transition">
           <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
           <span>Live Site</span>
         </a>
-        <a href="careers.html" target="_blank" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-mmYellow bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg border border-white/10 transition">
+        <a href="careers.html" target="_blank" class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-mmYellow bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg border border-white/10 transition">
           <i class="fa-solid fa-user-tie text-[11px]"></i>
-          <span>Careers Page</span>
+          <span>Careers</span>
         </a>
         
         <!-- Profile Chip -->
@@ -177,13 +181,13 @@
           <div class="hidden lg:block text-left text-xs">
             <div class="font-semibold text-white leading-tight">Renuka Naykodi</div>
             <div class="text-[10px] text-emerald-400 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Lead Front-End Dev
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Front-End Dev
             </div>
           </div>
           <!-- Lock Portal Button -->
-          <button onclick="handleAdminLogout()" title="Lock Portal & Logout" class="ml-2 px-2.5 py-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 hover:text-rose-300 transition text-xs flex items-center gap-1.5 font-semibold border border-rose-500/20">
+          <button onclick="handleAdminLogout()" title="Lock Portal & Logout" class="ml-1 px-2.5 py-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 hover:text-rose-300 transition text-xs flex items-center gap-1.5 font-semibold border border-rose-500/20">
             <i class="fa-solid fa-lock text-[10px]"></i>
-            <span class="hidden sm:inline">Lock Portal</span>
+            <span class="hidden sm:inline">Lock</span>
           </button>
         </div>
 
@@ -221,7 +225,7 @@
         <div class="flex items-baseline gap-2">
           <span id="kpi-candidates" class="text-2xl lg:text-3xl font-extrabold text-white font-display">14</span>
           <span class="text-xs text-emerald-400 font-semibold flex items-center gap-0.5">
-            <i class="fa-solid fa-arrow-trend-up"></i> +4 today
+            <i class="fa-solid fa-arrow-trend-up"></i> Live
           </span>
         </div>
         <p class="text-[11px] text-slate-400 mt-1">Bangalore Engineering Pod</p>
@@ -253,25 +257,25 @@
         <div class="flex items-baseline gap-2">
           <span id="kpi-inquiries" class="text-2xl lg:text-3xl font-extrabold text-white font-display">8</span>
           <span class="text-xs text-emerald-400 font-semibold flex items-center gap-0.5">
-            <i class="fa-solid fa-arrow-trend-up"></i> 100% SLA
+            <i class="fa-solid fa-arrow-trend-up"></i> CRM Sync
           </span>
         </div>
-        <p class="text-[11px] text-slate-400 mt-1">From "Let's Build Together"</p>
+        <p class="text-[11px] text-slate-400 mt-1">From Home & Contact Pages</p>
       </div>
 
       <!-- Card 4 -->
-      <div class="glass-card rounded-2xl p-4 lg:p-5 border-l-4 border-l-purple-500">
+      <div onclick="openDbConfigModal()" class="glass-card rounded-2xl p-4 lg:p-5 border-l-4 border-l-purple-500 cursor-pointer hover:bg-white/[0.04] transition">
         <div class="flex items-center justify-between text-slate-400 mb-2">
-          <span class="text-xs font-medium uppercase tracking-wider">Deployment & Git</span>
+          <span class="text-xs font-medium uppercase tracking-wider">Database Engine</span>
           <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center text-sm">
-            <i class="fa-brands fa-github"></i>
+            <i class="fa-solid fa-server"></i>
           </div>
         </div>
         <div class="flex items-baseline gap-2">
-          <span class="text-2xl lg:text-3xl font-extrabold text-white font-display">v2.0</span>
-          <span class="text-xs text-emerald-400 font-semibold">Live</span>
+          <span id="kpi-db-mode" class="text-xl lg:text-2xl font-extrabold text-white font-display">Sandbox</span>
+          <span id="kpi-db-badge" class="text-xs text-amber-400 font-semibold">Click to Link</span>
         </div>
-        <p class="text-[11px] text-slate-400 mt-1">renukanaykodi008-hash</p>
+        <p class="text-[11px] text-slate-400 mt-1">Supabase PostgreSQL Ready (v4.0)</p>
       </div>
 
     </div>
@@ -302,6 +306,10 @@
           <button onclick="openManualCandidateModal()" class="px-3.5 py-1.5 bg-gradient-to-r from-mmBlue to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5 transition whitespace-nowrap">
             <i class="fa-solid fa-user-plus text-xs"></i>
             <span>Add Candidate</span>
+          </button>
+          <button onclick="exportCandidatesCSV()" class="px-3 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 font-bold text-xs rounded-xl flex items-center gap-1.5 transition whitespace-nowrap">
+            <i class="fa-solid fa-file-csv text-xs"></i>
+            <span>Export CSV</span>
           </button>
           <div class="h-4 w-[1px] bg-white/10 hidden md:block"></div>
           <span class="text-xs text-slate-400">Filter:</span>
@@ -621,6 +629,47 @@
     </div>
   </div>
 
+  <!-- MODAL: CLOUD DATABASE (SUPABASE POSTGRESQL) CONNECTION -->
+  <div id="dbConfigModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card max-w-lg w-full rounded-2xl p-6 border border-white/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="font-display font-bold text-white text-base flex items-center gap-2">
+          <i class="fa-solid fa-database text-purple-400"></i>
+          Cloud PostgreSQL Database Setup (Supabase)
+        </h3>
+        <button onclick="closeDbConfigModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 text-[11px] text-slate-300 space-y-1.5 leading-relaxed">
+        <div class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-circle-info text-mmBlue"></i> Why Connect Cloud DB?</div>
+        <p>Without a shared database, applications submitted on other devices stay local. Run <code class="text-emerald-400">supabase-schema.sql</code> in Supabase SQL Editor and paste your Project URL &amp; Anon Key below for 100% live PostgreSQL persistence across Vercel!</p>
+      </div>
+
+      <form onsubmit="handleDbConfigSave(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-slate-300 font-medium mb-1">Supabase Project URL *</label>
+          <input type="url" id="dbUrlInput" required placeholder="https://yourproject.supabase.co" class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-purple-400">
+        </div>
+        <div>
+          <label class="block text-slate-300 font-medium mb-1">Supabase Anon Public Key *</label>
+          <input type="text" id="dbKeyInput" required placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full bg-mmDark border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-purple-400 font-mono text-[11px]">
+        </div>
+
+        <div id="dbTestOutput" class="hidden text-[11px] p-2.5 rounded-xl border"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10">
+          <button type="button" onclick="seedCloudNow()" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 font-bold text-xs flex items-center gap-1.5">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Seed Initial Data to DB
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeDbConfigModal()" class="px-4 py-2 rounded-xl text-slate-400 hover:bg-white/5 font-semibold">Close</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold shadow-lg hover:brightness-110">Connect &amp; Sync</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 bg-mmDark/95 border border-mmBlue/40 text-white text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 translate-y-20 opacity-0 transition duration-300">
     <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
@@ -634,51 +683,72 @@
       <div class="flex items-center gap-3 text-slate-400">
         <span>GitHub: <a href="https://github.com/renukanaykodi008-hash/mindmaps-enterprise" target="_blank" class="text-mmBlue hover:underline">mindmaps-enterprise</a></span>
         <span>•</span>
-        <span class="text-emerald-400">Git Commit: Version 3.0 (Production ATS)</span>
+        <span class="text-emerald-400">Version 4.0 (Cloud PostgreSQL Ready ATS)</span>
       </div>
     </div>
   </footer>
 
-  <!-- SCRIPT LOGIC (DYNAMIC STATE IN LOCALSTORAGE) -->
+  <!-- CLOUD DB & DYNAMIC ADMIN LOGIC -->
+  <script src="db-service.js"></script>
   <script>
-    // Initial sample data if not in localStorage
-    const initialCandidates = [
-      { id: 1, name: "Arun Kumar", email: "arun.k@gmail.com", phone: "+91 98450 12345", role: "Front-End Developer", exp: "2.5 Years", date: "2026-11-28", status: "NEW", skills: "React, Tailwind, HTML5, JavaScript" },
-      { id: 2, name: "Pooja Hegde", email: "pooja.h@yahoo.com", phone: "+91 97401 56789", role: "Senior AI/ML Pod Lead", exp: "6 Years", date: "2026-11-28", status: "SHORTLISTED", skills: "PyTorch, Agentic AI, LLMs, Python" },
-      { id: 3, name: "Vikramaditya Rao", email: "vikram.rao@outlook.com", phone: "+91 94480 33221", role: "Sovereign Cloud Architect", exp: "8 Years", date: "2026-11-27", status: "INTERVIEW", skills: "AWS, Kubernetes, Terraform, DevSecOps" },
-      { id: 4, name: "Deepa Narayan", email: "deepa.n@gmail.com", phone: "+91 96112 44556", role: "Front-End Developer", exp: "1.5 Years", date: "2026-11-27", status: "NEW", skills: "JavaScript, CSS3, Vue, Git" },
-      { id: 5, name: "Suresh Gowda", email: "suresh.g@rediffmail.com", phone: "+91 99001 88990", role: "IoT Firmware Engineer", exp: "4 Years", date: "2026-11-26", status: "SHORTLISTED", skills: "C++, FreeRTOS, Telematics, CAN Bus" },
-      { id: 6, name: "Ananya Sharma", email: "ananya.s@gmail.com", phone: "+91 98860 11223", role: "DevSecOps Lead", exp: "5 Years", date: "2026-11-25", status: "REVIEW", skills: "CI/CD, Vault, Docker, SonarQube" },
-      { id: 7, name: "Kiran Deshmukh", email: "kiran.d@gmail.com", phone: "+91 97312 77889", role: "Front-End Developer", exp: "3 Years", date: "2026-11-25", status: "NEW", skills: "Next.js, TypeScript, Tailwind" },
-      { id: 8, name: "Meghana Bhat", email: "meghana.bhat@gmail.com", phone: "+91 94800 66554", role: "Senior AI/ML Pod Lead", exp: "4.5 Years", date: "2026-11-24", status: "INTERVIEW", skills: "LangChain, RAG Pipelines, Vector DB" }
-    ];
-
-    const initialJobs = [
-      { id: 1, title: "Senior AI / Cognitive Engineering Pod Lead", dept: "AI & Cognitive Engineering", exp: "4-7 Yrs", loc: "Bengaluru (Hybrid)", skills: ["PyTorch", "LLM Fine-tuning", "Agentic Systems"], active: true },
-      { id: 2, title: "Sovereign Cloud & Platform Architect", dept: "Sovereign Cloud", exp: "6-10 Yrs", loc: "Bengaluru", skills: ["Kubernetes", "Multi-Cloud", "Zero-Trust"], active: true },
-      { id: 3, title: "Front-End Product Engineer (UI/UX Systems)", dept: "Frontend & Digital Products", exp: "2-5 Yrs", loc: "Bengaluru (Hybrid)", skills: ["TailwindCSS", "Modern JS", "Performance"], active: true },
-      { id: 4, title: "IoT Telematics & Edge Computing Specialist", dept: "IoT & Edge Computing", exp: "3-6 Yrs", loc: "Bengaluru", skills: ["Embedded C", "MQTT", "Telematics"], active: true },
-      { id: 5, title: "DevSecOps & Platform Automation Lead", dept: "DevSecOps & Platform", exp: "4-8 Yrs", loc: "Bengaluru", skills: ["GitHub Actions", "Docker", "Security Hardening"], active: true }
-    ];
-
-    const initialInquiries = [
-      { id: 1, name: "Ramesh Chandran", company: "Apex Logistics India", email: "ramesh@apexlogistics.in", service: "IoT Telematics & Fleet Monitoring", budget: "₹25L - ₹50L", date: "2026-11-28", msg: "Need automated fleet IoT sensor telemetry across 450 freight vehicles in South India." },
-      { id: 2, name: "Dr. Sunita Kulkarni", company: "MedPulse Healthcare Systems", email: "sunita@medpulse.org", service: "HIPAA-grade Sovereign Cloud", budget: "₹50L+", date: "2026-11-27", msg: "Migrating on-prem patient EHR workloads to ISO/IEC 27001 sovereign private cloud with 24/7 SLA." },
-      { id: 3, name: "Nitin Bhasin", company: "FinSmart Technologies", email: "nitin@finsmart.io", service: "Agentic AI Automated KYC Pod", budget: "₹15L - ₹30L", date: "2026-11-26", msg: "Require OCR + agentic computer vision workflow for instant document fraud detection." }
-    ];
-
-    // Load or initialize LocalStorage
-    let candidates = JSON.parse(localStorage.getItem('mm_candidates')) || initialCandidates;
-    let jobs = JSON.parse(localStorage.getItem('mm_jobs')) || initialJobs;
-    let inquiries = JSON.parse(localStorage.getItem('mm_inquiries')) || initialInquiries;
-
+    let candidates = [];
+    let jobs = [];
+    let inquiries = [];
     let currentStatusFilter = 'ALL';
+    let activeProfileCandidateId = null;
 
-    function saveState() {
-      localStorage.setItem('mm_candidates', JSON.stringify(candidates));
-      localStorage.setItem('mm_jobs', JSON.stringify(jobs));
-      localStorage.setItem('mm_inquiries', JSON.stringify(inquiries));
+    function updateDbBadges(source) {
+      const configured = window.MindmapsDB && MindmapsDB.isCloudConfigured();
+      const statusBtn = document.getElementById('dbStatusBtn');
+      const statusLabel = document.getElementById('dbStatusLabel');
+      const kpiMode = document.getElementById('kpi-db-mode');
+      const kpiBadge = document.getElementById('kpi-db-badge');
+
+      if (configured && source === 'cloud') {
+        statusBtn.className = 'inline-flex items-center gap-1.5 text-xs text-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-2 rounded-lg border border-emerald-500/30 transition cursor-pointer';
+        statusLabel.innerText = 'PostgreSQL Live';
+        kpiMode.innerText = 'PostgreSQL';
+        kpiBadge.className = 'text-xs text-emerald-400 font-semibold';
+        kpiBadge.innerText = 'Cloud Synced';
+      } else {
+        statusBtn.className = 'inline-flex items-center gap-1.5 text-xs text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 px-3 py-2 rounded-lg border border-amber-500/30 transition cursor-pointer';
+        statusLabel.innerText = configured ? 'Cloud Fallback' : 'Connect Cloud DB';
+        kpiMode.innerText = 'Sandbox';
+        kpiBadge.className = 'text-xs text-amber-400 font-semibold';
+        kpiBadge.innerText = 'Click to Link DB';
+      }
+    }
+
+    async function loadDashboardData() {
+      let [cRes, jRes, iRes] = await Promise.all([
+        MindmapsDB.getCandidates(),
+        MindmapsDB.getJobs(),
+        MindmapsDB.getInquiries()
+      ]);
+
+      if (cRes.source === 'cloud' && cRes.data.length === 0 && jRes.data.length === 0 && !localStorage.getItem('mm_cloud_initial_seeded')) {
+        try {
+          await MindmapsDB.seedCloudDatabase();
+          localStorage.setItem('mm_cloud_initial_seeded', 'true');
+          [cRes, jRes, iRes] = await Promise.all([
+            MindmapsDB.getCandidates(),
+            MindmapsDB.getJobs(),
+            MindmapsDB.getInquiries()
+          ]);
+        } catch (err) {
+          console.warn('Auto-seed skipped:', err);
+        }
+      }
+
+      candidates = cRes.data;
+      jobs = jRes.data;
+      inquiries = iRes.data;
+
+      updateDbBadges(cRes.source);
       updateKpis();
+      filterCandidates();
+      renderJobs();
+      renderInquiries();
     }
 
     function showToast(msg, icon = 'fa-circle-check') {
@@ -690,7 +760,7 @@
       toast.classList.remove('translate-y-20', 'opacity-0');
       setTimeout(() => {
         toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2500);
+      }, 2600);
     }
 
     function updateKpis() {
@@ -700,8 +770,6 @@
       document.getElementById('kpi-jobs').innerText = jobs.filter(j => j.active).length;
       document.getElementById('kpi-inquiries').innerText = inquiries.length;
     }
-
-    let activeProfileCandidateId = null;
 
     function renderCandidates(list) {
       const tbody = document.getElementById('candidates-table-body');
@@ -776,7 +844,7 @@
       document.getElementById('manualCandidateForm').reset();
     }
 
-    function handleManualCandidateSubmit(e) {
+    async function handleManualCandidateSubmit(e) {
       e.preventDefault();
       const newCand = {
         id: Date.now(),
@@ -792,11 +860,12 @@
         date: new Date().toISOString().split('T')[0]
       };
 
+      const res = await MindmapsDB.addCandidate(newCand);
       candidates.unshift(newCand);
-      saveState();
+      updateKpis();
       filterCandidates();
       closeManualCandidateModal();
-      showToast(`Candidate "${newCand.name}" added to ATS Pipeline!`, 'fa-user-check');
+      showToast(`Candidate "${newCand.name}" saved (${res.source === 'cloud' ? 'Cloud DB' : 'Local'})!`, 'fa-user-check');
     }
 
     function viewCandidateProfile(id) {
@@ -815,7 +884,6 @@
       document.getElementById('profileEmail').innerText = c.email;
       document.getElementById('profilePhone').innerText = c.phone;
 
-      // Status badge styling
       let badgeCls = 'bg-blue-500/20 text-blue-400 border-blue-500/30';
       if (c.status === 'SHORTLISTED') badgeCls = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
       if (c.status === 'INTERVIEW') badgeCls = 'bg-purple-500/20 text-purple-400 border-purple-500/30';
@@ -824,7 +892,6 @@
       badgeElem.className = `inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badgeCls}`;
       badgeElem.innerText = c.status;
 
-      // LinkedIn link
       const linkedinElem = document.getElementById('profileLinkedin');
       if (c.linkedin && c.linkedin.startsWith('http')) {
         linkedinElem.innerHTML = `<a href="${c.linkedin}" target="_blank" class="text-mmBlue hover:underline flex items-center gap-1">${c.linkedin} <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>`;
@@ -832,7 +899,6 @@
         linkedinElem.innerText = c.linkedin || 'Not Provided (Direct Applicant)';
       }
 
-      // Skills tags
       const skillsContainer = document.getElementById('profileSkillsContainer');
       skillsContainer.innerHTML = '';
       if (c.skills) {
@@ -847,10 +913,7 @@
         });
       }
 
-      // Notes textarea
       document.getElementById('profileNotes').value = c.notes || '';
-
-      // Show modal
       const modal = document.getElementById('candidateProfileModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -863,28 +926,30 @@
       activeProfileCandidateId = null;
     }
 
-    function changeCurrentProfileStatus(newStatus) {
+    async function changeCurrentProfileStatus(newStatus) {
       if (!activeProfileCandidateId) return;
-      updateCandidateStatus(activeProfileCandidateId, newStatus);
+      await updateCandidateStatus(activeProfileCandidateId, newStatus);
       viewCandidateProfile(activeProfileCandidateId);
     }
 
-    function saveCandidateNotes() {
+    async function saveCandidateNotes() {
       if (!activeProfileCandidateId) return;
       const c = candidates.find(item => item.id === activeProfileCandidateId);
       if (c) {
-        c.notes = document.getElementById('profileNotes').value.trim();
-        saveState();
+        const notesVal = document.getElementById('profileNotes').value.trim();
+        c.notes = notesVal;
+        await MindmapsDB.updateCandidate(c.id, { notes: notesVal });
         showToast(`HR & Interview Notes saved for ${c.name}!`, 'fa-floppy-disk');
       }
     }
 
-    function deleteCandidate(id) {
+    async function deleteCandidate(id) {
       const c = candidates.find(item => item.id === id);
       const name = c ? c.name : 'Candidate';
       if (confirm(`Are you sure you want to remove ${name} from the pipeline?`)) {
+        await MindmapsDB.deleteCandidate(id);
         candidates = candidates.filter(item => item.id !== id);
-        saveState();
+        updateKpis();
         filterCandidates();
         if (activeProfileCandidateId === id) {
           closeCandidateProfileModal();
@@ -893,14 +958,30 @@
       }
     }
 
-    function updateCandidateStatus(id, newStatus) {
+    async function updateCandidateStatus(id, newStatus) {
       const candidate = candidates.find(c => c.id === id);
       if (candidate) {
         candidate.status = newStatus;
-        saveState();
+        await MindmapsDB.updateCandidate(id, { status: newStatus });
+        updateKpis();
         filterCandidates();
         showToast(`${candidate.name} marked as ${newStatus}!`);
       }
+    }
+
+    function exportCandidatesCSV() {
+      let csv = "ID,Name,Email,Phone,Role,Experience,AppliedDate,Status,Skills,LinkedIn,HR_Notes\n";
+      candidates.forEach(c => {
+        const clean = v => String(v || '').replace(/"/g, '""');
+        csv += `"${clean(c.id)}","${clean(c.name)}","${clean(c.email)}","${clean(c.phone)}","${clean(c.role)}","${clean(c.exp)}","${clean(c.date)}","${clean(c.status)}","${clean(c.skills)}","${clean(c.linkedin)}","${clean(c.notes)}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mindmaps_candidates_${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      showToast('Candidates exported to Excel CSV!', 'fa-file-csv');
     }
 
     function filterCandidates() {
@@ -908,7 +989,7 @@
       const role = document.getElementById('roleFilter').value;
 
       let filtered = candidates.filter(c => {
-        const matchesQuery = c.name.toLowerCase().includes(query) || c.role.toLowerCase().includes(query) || c.skills.toLowerCase().includes(query);
+        const matchesQuery = (c.name || '').toLowerCase().includes(query) || (c.role || '').toLowerCase().includes(query) || (c.skills || '').toLowerCase().includes(query);
         const matchesRole = (role === 'ALL') || (c.role === role);
         const matchesStatus = (currentStatusFilter === 'ALL') || (c.status === currentStatusFilter);
         return matchesQuery && matchesRole && matchesStatus;
@@ -934,6 +1015,7 @@
       container.innerHTML = '';
 
       jobs.forEach(j => {
+        const skillsArr = Array.isArray(j.skills) ? j.skills : String(j.skills || '').split(',').map(s => s.trim()).filter(Boolean);
         const div = document.createElement('div');
         div.className = `glass-card rounded-2xl p-5 border ${j.active ? 'border-white/10' : 'border-rose-500/20 opacity-70'} flex flex-col justify-between`;
         div.innerHTML = `
@@ -949,23 +1031,24 @@
             <h3 class="font-display font-bold text-white text-sm leading-snug">${j.title}</h3>
             <p class="text-xs text-slate-400 mt-1 font-mono">${j.dept} • ${j.exp}</p>
             <div class="flex flex-wrap gap-1 mt-3">
-              ${j.skills.map(s => `<span class="bg-white/5 border border-white/10 text-slate-300 text-[10px] px-2 py-0.5 rounded-md font-mono">${s}</span>`).join('')}
+              ${skillsArr.map(s => `<span class="bg-white/5 border border-white/10 text-slate-300 text-[10px] px-2 py-0.5 rounded-md font-mono">${s}</span>`).join('')}
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-500 font-mono">
             <span><i class="fa-solid fa-location-dot"></i> ${j.loc}</span>
-            <span class="text-emerald-400 font-sans font-semibold">Immediate Pod</span>
+            <span class="text-emerald-400 font-sans font-semibold">Live on Careers</span>
           </div>
         `;
         container.appendChild(div);
       });
     }
 
-    function toggleJobActive(id) {
+    async function toggleJobActive(id) {
       const job = jobs.find(j => j.id === id);
       if (job) {
         job.active = !job.active;
-        saveState();
+        await MindmapsDB.updateJob(id, { active: job.active });
+        updateKpis();
         renderJobs();
         showToast(`Job role "${job.title.substring(0, 20)}..." updated!`);
       }
@@ -981,13 +1064,13 @@
       document.getElementById('jobModal').classList.remove('flex');
     }
 
-    function handleNewJobSubmit(e) {
+    async function handleNewJobSubmit(e) {
       e.preventDefault();
       const title = document.getElementById('jobTitle').value;
       const dept = document.getElementById('jobDept').value;
       const exp = document.getElementById('jobExp').value;
       const loc = document.getElementById('jobLoc').value;
-      const skills = document.getElementById('jobSkills').value.split(',').map(s => s.trim());
+      const skills = document.getElementById('jobSkills').value.split(',').map(s => s.trim()).filter(Boolean);
 
       const newJob = {
         id: Date.now(),
@@ -999,12 +1082,13 @@
         active: true
       };
 
+      await MindmapsDB.addJob(newJob);
       jobs.unshift(newJob);
-      saveState();
+      updateKpis();
       renderJobs();
       closeJobModal();
       document.getElementById('newJobForm').reset();
-      showToast('New pod job published successfully!');
+      showToast('New pod job published live to Careers page!');
     }
 
     function renderInquiries() {
@@ -1012,41 +1096,72 @@
       container.innerHTML = '';
 
       inquiries.forEach(inq => {
+        const status = inq.status || 'NEW';
+        const statusColor = status === 'CONTACTED' ? 'bg-emerald-500/20 text-emerald-400' : (status === 'PROPOSAL_SENT' ? 'bg-purple-500/20 text-purple-400' : 'bg-amber-500/20 text-amber-400');
         const div = document.createElement('div');
         div.className = 'glass-card rounded-2xl p-5 border border-white/10 flex flex-col justify-between';
         div.innerHTML = `
           <div>
             <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
-              <span class="font-bold text-white text-sm">${inq.name}</span>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-white text-sm">${inq.name}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusColor}">${status}</span>
+              </div>
               <span class="font-mono text-[10px]">${inq.date}</span>
             </div>
-            <div class="text-xs text-mmBlue font-medium">${inq.company} • <span class="text-slate-400">${inq.email}</span></div>
+            <div class="text-xs text-mmBlue font-medium">${inq.company} • <span class="text-slate-400">${inq.email}</span> ${inq.phone ? '• ' + inq.phone : ''}</div>
             <div class="mt-2 text-xs bg-white/5 p-2.5 rounded-xl border border-white/5 text-slate-300">
               <div class="font-semibold text-mmYellow text-[11px] mb-1">Requirement: ${inq.service}</div>
-              <p class="text-slate-400 leading-relaxed text-[11px]">${inq.msg}</p>
+              <p class="text-slate-400 leading-relaxed text-[11px]">${inq.msg || 'No additional scope notes.'}</p>
             </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs gap-2">
             <span class="font-mono text-emerald-400 font-bold">Budget: ${inq.budget}</span>
-            <button onclick="showToast('Lead marked as contacted!')" class="px-3 py-1.5 rounded-lg bg-mmBlue/20 text-mmBlue hover:bg-mmBlue hover:text-white transition font-medium text-xs">
-              Contacted
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="updateInquiryStatus(${inq.id}, 'CONTACTED')" class="px-2.5 py-1.5 rounded-lg bg-mmBlue/20 text-mmBlue hover:bg-mmBlue hover:text-white transition font-medium text-xs">
+                Contacted
+              </button>
+              <button onclick="deleteInquiry(${inq.id})" title="Delete Inquiry" class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
           </div>
         `;
         container.appendChild(div);
       });
     }
 
+    async function updateInquiryStatus(id, status) {
+      const inq = inquiries.find(i => i.id === id);
+      if (inq) {
+        inq.status = status;
+        await MindmapsDB.updateInquiry(id, { status });
+        renderInquiries();
+        showToast(`Proposal from ${inq.name} marked as ${status}!`);
+      }
+    }
+
+    async function deleteInquiry(id) {
+      if (confirm('Remove this inquiry record?')) {
+        await MindmapsDB.deleteInquiry(id);
+        inquiries = inquiries.filter(i => i.id !== id);
+        updateKpis();
+        renderInquiries();
+        showToast('Inquiry deleted.', 'fa-trash-can');
+      }
+    }
+
     function exportInquiriesCSV() {
-      let csv = "ID,Name,Company,Email,Service,Budget,Date\n";
+      let csv = "ID,Name,Company,Email,Phone,Service,Budget,Status,Date\n";
       inquiries.forEach(i => {
-        csv += `"${i.id}","${i.name}","${i.company}","${i.email}","${i.service}","${i.budget}","${i.date}"\n`;
+        const clean = v => String(v || '').replace(/"/g, '""');
+        csv += `"${clean(i.id)}","${clean(i.name)}","${clean(i.company)}","${clean(i.email)}","${clean(i.phone)}","${clean(i.service)}","${clean(i.budget)}","${clean(i.status || 'NEW')}","${clean(i.date)}"\n`;
       });
-      const blob = new Blob([csv], { type: 'text/csv' });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'mindmaps_client_proposals.csv';
+      a.download = `mindmaps_client_proposals_${new Date().toISOString().split('T')[0]}.csv`;
       a.click();
       showToast('Client proposals exported to CSV!');
     }
@@ -1073,6 +1188,63 @@
       } else if (tab === 'inquiries') {
         document.getElementById('section-inquiries').classList.remove('hidden');
         btnInquiries.className = "tab-btn px-4 py-2 rounded-lg text-white bg-gradient-to-r from-mmOrange to-amber-600 shadow-md flex items-center gap-2";
+      }
+    }
+
+    // ==============================================
+    // CLOUD DB CONFIG MODAL HANDLERS
+    // ==============================================
+    function openDbConfigModal() {
+      const cfg = MindmapsDB.getCloudConfig();
+      document.getElementById('dbUrlInput').value = cfg.url || '';
+      document.getElementById('dbKeyInput').value = cfg.anonKey || '';
+      document.getElementById('dbTestOutput').classList.add('hidden');
+      const modal = document.getElementById('dbConfigModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDbConfigModal() {
+      const modal = document.getElementById('dbConfigModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleDbConfigSave(e) {
+      e.preventDefault();
+      const url = document.getElementById('dbUrlInput').value;
+      const key = document.getElementById('dbKeyInput').value;
+      MindmapsDB.setCloudConfig(url, key);
+
+      const out = document.getElementById('dbTestOutput');
+      out.classList.remove('hidden');
+      out.className = 'text-[11px] p-2.5 rounded-xl border border-mmBlue/30 bg-mmBlue/10 text-mmBlue';
+      out.innerText = 'Testing live PostgreSQL connection...';
+
+      const res = await MindmapsDB.testConnection();
+      if (res.ok) {
+        out.className = 'text-[11px] p-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-semibold';
+        out.innerText = '✓ ' + res.message;
+        await loadDashboardData();
+        showToast('Connected to Supabase Cloud PostgreSQL!');
+      } else {
+        out.className = 'text-[11px] p-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400';
+        out.innerText = '✗ ' + res.message;
+      }
+    }
+
+    async function seedCloudNow() {
+      const out = document.getElementById('dbTestOutput');
+      out.classList.remove('hidden');
+      try {
+        await MindmapsDB.seedCloudDatabase();
+        out.className = 'text-[11px] p-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 font-semibold';
+        out.innerText = '✓ Successfully synced all Candidates, Jobs & Proposals to Cloud DB!';
+        await loadDashboardData();
+        showToast('Cloud DB Seeded & Synced!');
+      } catch (err) {
+        out.className = 'text-[11px] p-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400';
+        out.innerText = '✗ ' + err.message;
       }
     }
 
@@ -1111,7 +1283,6 @@
         const input = document.getElementById('adminPasscode');
         input.value = '';
         input.focus();
-        // Shake feedback
         input.classList.add('border-rose-500');
         setTimeout(() => input.classList.remove('border-rose-500'), 1500);
       }
@@ -1137,10 +1308,7 @@
 
     // Init on load
     checkAdminAuth();
-    updateKpis();
-    renderCandidates(candidates);
-    renderJobs();
-    renderInquiries();
+    loadDashboardData();
   </script>
 </body>
 </html>
