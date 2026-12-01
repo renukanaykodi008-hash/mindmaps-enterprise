@@ -185,8 +185,7 @@
         left: 0;
         right: 0;
         width: 100%;
-        background: rgba(255, 255, 255, 0.99);
-        backdrop-filter: blur(16px);
+        background: #ffffff;
         border-top: 1px solid #e2e8f0;
         border-bottom: 1px solid #cbd5e1;
         box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.16);
