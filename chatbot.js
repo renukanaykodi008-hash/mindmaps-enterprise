@@ -25,6 +25,21 @@
       right: 24px;
       z-index: 999999;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      transition: bottom 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body.mm-cookie-visible #mm-chatbot-widget {
+      bottom: 108px;
+    }
+    body.mm-cookie-visible #mm-chat-window {
+      bottom: 180px;
+    }
+    @media (max-width: 767px) {
+      body.mm-cookie-visible #mm-chatbot-widget {
+        bottom: 156px;
+      }
+      body.mm-cookie-visible #mm-chat-window {
+        bottom: 224px;
+      }
     }
 
     .mm-corp-btn {
@@ -456,7 +471,7 @@
           <span>We Value Your Privacy & Experience</span>
         </div>
         <p class="mm-cookie-text">
-          Mindmaps Technologies uses cookies to personalize content, maintain secure sessions, and analyze enterprise site performance in accordance with ISO/IEC standards. By clicking "Accept All Cookies", you consent to our storage of cookies. Review our <a href="cookie-policy.html" class="mm-cookie-link">Cookie Policy</a> and <a href="about.html" class="mm-cookie-link">Privacy Statement</a>.
+          Mindmaps Technologies uses cookies to personalize content, maintain secure sessions, and analyze enterprise site performance in accordance with ISO/IEC standards. By clicking "Accept All Cookies", you consent to our storage of cookies. Review our <a href="cookie-policy.html" class="mm-cookie-link">Cookie Policy</a> and <a href="privacy-policy.html" class="mm-cookie-link">Privacy Statement</a>.
         </p>
       </div>
       <div class="mm-cookie-btns">
@@ -472,18 +487,29 @@
   if (!consent) {
     setTimeout(() => {
       cookieBar.classList.add('active');
+      document.body.classList.add('mm-cookie-visible');
     }, 500);
   }
 
   window.mmHandleCookie = function (choice) {
     localStorage.setItem('mm_cookie_consent_v3', choice);
     cookieBar.classList.remove('active');
+    document.body.classList.remove('mm-cookie-visible');
   };
 
   // Allow reopening Cookie Preferences from footer anytime (Infosys Standard)
   window.mmShowCookieBar = function () {
     cookieBar.classList.add('active');
+    document.body.classList.add('mm-cookie-visible');
   };
+
+  // Auto-load Enterprise Mega-Menu & Side CTA Enhancer across all public pages
+  if (!window.__mmEnterpriseNavLoaded && !document.getElementById('mm-enterprise-nav-script')) {
+    const navScript = document.createElement('script');
+    navScript.id = 'mm-enterprise-nav-script';
+    navScript.src = 'enterprise-nav.js';
+    document.body.appendChild(navScript);
+  }
 
   // KNOWLEDGE BASE
   const knowledgeBase = [
@@ -493,7 +519,7 @@
       • Multi-agent autonomous pods with self-correcting workflows<br>
       • Domain-specific LLM fine-tuning & RAG vector data pipelines<br>
       • Enterprise automated KYC, document OCR & predictive analytics<br>
-      <a href="services.html#ai" style="color:#00A0F3; text-decoration:underline; font-weight:600; display:inline-block; margin-top:5px;">Explore AI Capabilities →</a>`
+      <a href="service-ai.html" style="color:#00A0F3; text-decoration:underline; font-weight:600; display:inline-block; margin-top:5px;">Explore AI Capabilities →</a>`
     },
     {
       keywords: ['cloud', 'sovereign', 'infrastructure', 'aws', 'azure', 'devops', 'security', 'hipaa', 'iso'],
@@ -501,7 +527,7 @@
       • Isolated private cloud clusters adhering to ISO/IEC 27001 & HIPAA<br>
       • Zero-Trust perimeter architectures & automated GitOps CI/CD<br>
       • Guaranteed 99.99% enterprise uptime with 24/7 dedicated Bengaluru SLA.<br>
-      <a href="services.html#cloud" style="color:#00A0F3; text-decoration:underline; font-weight:600; display:inline-block; margin-top:5px;">View Cloud Engineering →</a>`
+      <a href="service-cloud.html" style="color:#00A0F3; text-decoration:underline; font-weight:600; display:inline-block; margin-top:5px;">View Cloud Engineering →</a>`
     },
     {
       keywords: ['career', 'job', 'hiring', 'role', 'apply', 'frontend', 'developer', 'fresh', 'experience'],
@@ -528,7 +554,7 @@
       keywords: ['iot', 'telematics', 'hardware', 'embedded', 'vehicles', 'fleet'],
       response: `<strong>Connected IoT & Edge Systems:</strong><br>
       We operate 25,000+ live connected telematics nodes with sub-second CAN-bus sensor telemetry and predictive fleet maintenance.<br>
-      <a href="services.html#iot" style="color:#00A0F3; text-decoration:underline; font-weight:600; display:inline-block; margin-top:5px;">Explore IoT Solutions →</a>`
+      <a href="service-iot.html" style="color:#00A0F3; text-decoration:underline; font-weight:600; display:inline-block; margin-top:5px;">Explore IoT Solutions →</a>`
     },
     {
       keywords: ['admin', 'portal', 'dashboard', 'management'],
